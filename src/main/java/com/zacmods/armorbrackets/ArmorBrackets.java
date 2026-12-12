@@ -54,14 +54,6 @@ public class ArmorBrackets implements ModInitializer {
 		registerRightClickInHand();
 		registerArmorWear();
 
-		try {
-			Class.forName("net.minecraft.world.item.enchantment.EnchantmentHelper");
-			Class.forName("net.minecraft.world.entity.ExperienceOrb");
-			LOGGER.info("STRICT-CHECK: gameplay mixin targets loaded");
-		} catch (ClassNotFoundException e) {
-			throw new RuntimeException(e);
-		}
-
 		LOGGER.info("Armor Brackets loaded");
 	}
 

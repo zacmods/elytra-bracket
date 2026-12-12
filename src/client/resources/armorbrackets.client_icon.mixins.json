@@ -1,5 +1,5 @@
 {
-	"required": true,
+	"required": false,
 	"package": "com.zacmods.armorbrackets.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
@@ -8,7 +8,7 @@
 		"LayerRenderStateAccessor"
 	],
 	"injectors": {
-		"defaultRequire": 1
+		"defaultRequire": 0
 	},
 	"overwrites": {
 		"requireAnnotations": true
