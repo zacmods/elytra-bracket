@@ -1,0 +1,32 @@
+{
+	"model": {
+		"type": "minecraft:condition",
+		"property": "minecraft:broken",
+		"on_false": {
+			"type": "minecraft:condition",
+			"property": "minecraft:has_component",
+			"component": "elytrabracket:stored_chestplate",
+			"on_false": {
+				"type": "minecraft:model",
+				"model": "elytrabracket:item/elytra_bracket"
+			},
+			"on_true": {
+				"type": "minecraft:model",
+				"model": "elytrabracket:item/elytra_bracket_filled"
+			}
+		},
+		"on_true": {
+			"type": "minecraft:condition",
+			"property": "minecraft:has_component",
+			"component": "elytrabracket:stored_chestplate",
+			"on_false": {
+				"type": "minecraft:model",
+				"model": "elytrabracket:item/elytra_bracket_broken"
+			},
+			"on_true": {
+				"type": "minecraft:model",
+				"model": "elytrabracket:item/elytra_bracket_filled_broken"
+			}
+		}
+	}
+}

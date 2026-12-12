@@ -1,0 +1,16 @@
+{
+	"required": false,
+	"package": "com.zacmods.elytrabracket.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ItemModelResolverMixin",
+		"ItemStackRenderStateAccessor",
+		"LayerRenderStateAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"item.elytrabracket.elytra_bracket": "Elytra Bracket",
+	"tooltip.elytrabracket.empty": "No chestplate fitted",
+	"tooltip.elytrabracket.how_to_fit": "Right-click a chestplate onto it to fit it",
+	"tooltip.elytrabracket.holding": "Holding: %s",
+	"tooltip.elytrabracket.chestplate_durability": "  Chestplate durability: %s / %s",
+	"tooltip.elytrabracket.how_to_remove": "Right-click it with an empty cursor to take the chestplate out"
+}

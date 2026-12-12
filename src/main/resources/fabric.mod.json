@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "elytrabracket",
+	"version": "${version}",
+	"name": "Elytra Bracket",
+	"description": "An elytra built as a bracket that holds your chestplate. Wear both from one chest slot: wings and armor both show and both work.",
+	"authors": [
+		"ZacMods"
+	],
+	"license": "MIT",
+	"icon": "assets/elytrabracket/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.zacmods.elytrabracket.ElytraBracket"
+		],
+		"client": [
+			"com.zacmods.elytrabracket.client.ElytraBracketClient"
+		]
+	},
+	"mixins": [
+		"elytrabracket.mixins.json",
+		{
+			"config": "elytrabracket.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "elytrabracket.client_icon.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.0",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
