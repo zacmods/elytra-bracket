@@ -1,5 +1,5 @@
 {
-	"required": false,
+	"required": true,
 	"package": "com.zacmods.armorbrackets.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
@@ -7,7 +7,7 @@
 		"ExperienceOrbMixin"
 	],
 	"injectors": {
-		"defaultRequire": 0
+		"defaultRequire": 1
 	},
 	"overwrites": {
 		"requireAnnotations": true
