@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "beacon_head",
+	"key": {
+		"C": "minecraft:iron_chain",
+		"B": "minecraft:beacon",
+		"M": "minecraft:amethyst_block"
+	},
+	"pattern": [
+		"CBC",
+		"CMC"
+	],
+	"result": {
+		"id": "armorbrackets:beacon_head",
+		"components": {
+			"armorbrackets:beacon_effect": "minecraft:regeneration"
+		}
+	}
+}

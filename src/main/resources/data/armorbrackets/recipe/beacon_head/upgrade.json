@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:smithing_transform",
+	"base": {
+		"fabric:type": "fabric:components",
+		"base": "armorbrackets:beacon_head",
+		"components": {
+			"armorbrackets:beacon_level": 1
+		}
+	},
+	"addition": "minecraft:nether_star",
+	"result": {
+		"id": "armorbrackets:beacon_head",
+		"components": {
+			"armorbrackets:beacon_level": 2
+		}
+	}
+}

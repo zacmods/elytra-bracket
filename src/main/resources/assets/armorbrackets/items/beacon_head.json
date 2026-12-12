@@ -1,0 +1,9 @@
+{
+	"model": {
+		"type": "minecraft:condition",
+		"property": "minecraft:has_component",
+		"component": "armorbrackets:stored_armor",
+		"on_false": {"type": "minecraft:model", "model": "armorbrackets:item/beacon_head"},
+		"on_true": {"type": "minecraft:model", "model": "armorbrackets:item/beacon_head_filled"}
+	}
+}

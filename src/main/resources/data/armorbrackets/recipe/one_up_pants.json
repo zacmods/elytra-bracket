@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"C": "minecraft:iron_chain",
+		"T": "minecraft:totem_of_undying"
+	},
+	"pattern": [
+		"CTC",
+		"C C",
+		"C C"
+	],
+	"result": {
+		"id": "armorbrackets:one_up_pants",
+		"components": {
+			"armorbrackets:totems": 1
+		}
+	}
+}

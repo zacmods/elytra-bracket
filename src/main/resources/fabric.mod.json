@@ -1,31 +1,31 @@
 {
 	"schemaVersion": 1,
-	"id": "elytrabracket",
+	"id": "armorbrackets",
 	"version": "${version}",
-	"name": "Elytra Bracket",
-	"description": "An elytra built as a bracket that holds your chestplate. Wear both from one chest slot: wings and armor both show and both work.",
+	"name": "Armor Brackets",
+	"description": "Wearable frames that hold your normal armor and add something extra: an Elytra Bracket that holds a chestplate, 1-Up Pants that store Totems of Undying as extra lives, and a Beacon Head that gives a beacon effect wherever you go.",
 	"authors": [
 		"ZacMods"
 	],
 	"license": "MIT",
-	"icon": "assets/elytrabracket/icon.png",
+	"icon": "assets/armorbrackets/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.zacmods.elytrabracket.ElytraBracket"
+			"com.zacmods.armorbrackets.ArmorBrackets"
 		],
 		"client": [
-			"com.zacmods.elytrabracket.client.ElytraBracketClient"
+			"com.zacmods.armorbrackets.client.ArmorBracketsClient"
 		]
 	},
 	"mixins": [
-		"elytrabracket.mixins.json",
+		"armorbrackets.mixins.json",
 		{
-			"config": "elytrabracket.client.mixins.json",
+			"config": "armorbrackets.client.mixins.json",
 			"environment": "client"
 		},
 		{
-			"config": "elytrabracket.client_icon.mixins.json",
+			"config": "armorbrackets.client_icon.mixins.json",
 			"environment": "client"
 		}
 	],

@@ -1,6 +1,8 @@
 {
 	"replace": false,
 	"values": [
-		"elytrabracket:elytra_bracket"
+		"armorbrackets:elytra_bracket",
+		"armorbrackets:one_up_pants",
+		"armorbrackets:beacon_head"
 	]
 }

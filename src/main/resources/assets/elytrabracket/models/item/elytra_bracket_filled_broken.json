@@ -1,6 +1,0 @@
-{
-	"parent": "minecraft:item/generated",
-	"textures": {
-		"layer0": "elytrabracket:item/elytra_bracket_filled_broken"
-	}
-}

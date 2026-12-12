@@ -1,0 +1,15 @@
+{
+	"required": false,
+	"package": "com.zacmods.armorbrackets.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"EnchantmentHelperMixin",
+		"ExperienceOrbMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

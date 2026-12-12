@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:smithing_transform",
+	"base": "armorbrackets:beacon_head",
+	"addition": "minecraft:diamond_block",
+	"result": {
+		"id": "armorbrackets:beacon_head",
+		"components": {
+			"armorbrackets:beacon_effect": "minecraft:strength"
+		}
+	}
+}

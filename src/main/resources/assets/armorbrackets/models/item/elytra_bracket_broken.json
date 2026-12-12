@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "armorbrackets:item/elytra_bracket_broken"
+	}
+}
