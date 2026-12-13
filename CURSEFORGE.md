@@ -1,0 +1,102 @@
+# CurseForge page: Armor Brackets
+
+## Upload form
+
+| Field | Value |
+|---|---|
+| Game | Minecraft (Java) |
+| Class | Mods |
+| Project name | Armor Brackets |
+| Main category | Armor, Tools, and Weapons |
+| Extra categories | Player Transport, Utility & QoL |
+| Logo | `curseforge-logo-512.png` (512×512) |
+| License | MIT |
+| Distribution | Allow |
+| File | `armor-brackets-1.0.0+26.4.jar` |
+| Display name | Armor Brackets 1.0.0 (26.4) |
+| Release type | Release |
+| Game version | 26.4 |
+| Mod loader | Fabric |
+| Java | Java 25 |
+| Environment | Client and Server (both ticked: it is needed on both) |
+| Relations | Fabric API, Required Dependency |
+
+## Summary
+
+Wear an elytra, totems or a beacon over your armor, all from your normal armor slots.
+
+## Description (switch the editor to Markdown)
+
+```markdown
+By **ZacMods**
+
+Armor Brackets adds wearable frames that hold your normal armor and add something extra on top. Your armor still shows on your character and still protects you. No extra slots, no Trinkets or Curios: everything goes in your normal armor slots.
+
+## The brackets
+
+| Bracket | Slot | Holds | Adds |
+|---|---|---|---|
+| **Elytra Bracket** | Chest | a chestplate | Elytra wings and gliding |
+| **1-Up Pants** | Legs | leggings and up to 64 Totems of Undying | one extra life per totem |
+| **Beacon Head** | Head | a helmet | one beacon effect wherever you go |
+
+### Elytra Bracket
+An elytra built as a frame for your chestplate. Your character shows both the wings and the chestplate. It flies, takes firework boosts, wears down and repairs with Phantom Membrane exactly like an elytra.
+
+### 1-Up Pants
+Fit your leggings and load up Totems of Undying. Each totem saves you from death once, just like holding one. A small totem with a count (like **x3**) sits beside your hearts so you always know how many lives you have left. A totem in your hand still gets used first.
+
+### Beacon Head
+Fit your helmet and carry one beacon power with you: Speed, Haste, Jump Boost, Strength, Resistance or Regeneration. Add a Nether Star for level II. The effect goes away as soon as you take it off, and it never replaces a stronger effect from a real beacon or a potion.
+
+## Recipes
+
+- **Elytra Bracket:** an Elytra and an Iron Chain, anywhere in a crafting grid. It keeps the elytra's damage, enchantments and name.
+- **1-Up Pants:** Iron Chains in a leggings shape, with a Totem of Undying in the top middle. They start with that 1 life.
+- **Beacon Head:** Iron Chains in a helmet shape, a Beacon in the top middle, and a block in the middle that picks the power:
+  - Emerald: Speed
+  - Gold: Haste
+  - Iron: Jump Boost
+  - Diamond: Strength
+  - Netherite: Resistance
+  - Amethyst: Regeneration
+- **Change a Beacon Head's power:** at a Smithing Table, put the Beacon Head in the middle and a different block on the right.
+- **Level II:** at a Smithing Table, put the Beacon Head in the middle and a Nether Star on the right.
+
+All recipes show up in the recipe book once you pick up an Elytra, a Totem of Undying or a Beacon.
+
+## How to use them
+
+- **Fit armor:** pick up the armor piece and right-click it onto the bracket. This works in any inventory, even while you're wearing the bracket. A piece already inside swaps back onto your cursor.
+- **Add a life:** right-click a Totem of Undying onto the 1-Up Pants.
+- **Take things out:** right-click the bracket with an empty cursor. The armor comes out first, then one totem per click.
+- **Quick fit:** while wearing a bracket, hold the armor piece (or a totem) and right-click. Sneak + right-click swaps the whole slot, as usual.
+
+## Your armor still counts
+
+- Armor points, toughness and knockback resistance
+- Enchantments: Protection, Thorns, Respiration, Swift Sneak and the rest
+- Wear and tear: the armor inside wears down when you take hits
+- Mending: XP left over after your other Mending gear is repaired goes to the armor inside. Mending on the Elytra Bracket repairs the wings and the chestplate as if they were one item.
+- Trims, dye and enchantment glint, both on your character and in the item icon, which shows the real armor piece inside its frame
+
+If a dropped bracket burns or gets blown up, the armor and totems inside drop out instead of being lost.
+
+## Good to know
+
+- Take the armor out before you combine two Elytra Brackets in an anvil. Only one bracket's chestplate survives the merge.
+- Piglins don't count a golden piece that is inside a bracket.
+
+## Requirements
+
+- Minecraft 26.4
+- Fabric Loader
+- [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
+- Java 25
+
+Install it on both the server and every player's client.
+```
+
+## Changelog
+
+Initial release.
