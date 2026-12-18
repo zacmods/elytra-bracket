@@ -7,7 +7,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -45,7 +46,7 @@ public class ArmorBracketsClient implements ClientModInitializer {
 	}
 
 	/** A small totem and "x3" just left of the hearts, one per stored life. */
-	private static void extractLifeCounter(GuiGraphicsExtractor graphics) {
+	private static void extractLifeCounter(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
 		Minecraft minecraft = Minecraft.getInstance();
 		Player player = minecraft.player;
 
@@ -63,7 +64,7 @@ public class ArmorBracketsClient implements ClientModInitializer {
 
 		int iconX = graphics.guiWidth() / 2 - HEARTS_LEFT_OFFSET - ICON_SIZE - GAP;
 		int y = graphics.guiHeight() - HudStatusBarHeightRegistry.getHeight(VanillaHudElements.HEALTH_BAR);
-		graphics.blitSprite(GuiPipeline.TEXTURED, LIFE_ICON, iconX, y, ICON_SIZE, ICON_SIZE);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LIFE_ICON, iconX, y, ICON_SIZE, ICON_SIZE);
 
 		Font font = minecraft.font;
 		String count = "x" + lives;
