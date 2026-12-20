@@ -1,14 +1,7 @@
 package com.zacmods.armorbrackets;
 
-import java.util.function.Function;
-
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Unit;
@@ -19,14 +12,21 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
 
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
 import com.zacmods.armorbrackets.item.BeaconHeadItem;
 import com.zacmods.armorbrackets.item.BracketItem;
 
+/** The three brackets. NeoForge registers them during loading, so use {@code .get()} to reach the item. */
 public final class ModItems {
+	private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ArmorBrackets.MOD_ID);
+
 	/** An elytra built as a frame that holds a chestplate. Same stats as a vanilla elytra. */
-	public static final Item ELYTRA_BRACKET = register("elytra_bracket",
+	public static final DeferredItem<BracketItem> ELYTRA_BRACKET = ITEMS.registerItem("elytra_bracket",
 			properties -> new BracketItem(properties, EquipmentSlot.CHEST),
-			new Item.Properties()
+			properties -> properties
 					.durability(432)
 					.rarity(Rarity.EPIC)
 					.component(DataComponents.GLIDER, Unit.INSTANCE)
@@ -38,20 +38,20 @@ public final class ModItems {
 					.repairable(Items.PHANTOM_MEMBRANE));
 
 	/** Holds leggings and any number of Totems of Undying (up to 64), one life each. */
-	public static final Item ONE_UP_PANTS = register("one_up_pants",
+	public static final DeferredItem<BracketItem> ONE_UP_PANTS = ITEMS.registerItem("one_up_pants",
 			properties -> new BracketItem(properties, EquipmentSlot.LEGS),
-			new Item.Properties()
+			properties -> properties
 					.stacksTo(1)
 					.rarity(Rarity.RARE)
 					.component(DataComponents.EQUIPPABLE, frame(EquipmentSlot.LEGS, SoundEvents.ARMOR_EQUIP_GOLD)));
 
 	/** Holds a helmet and gives one beacon effect while worn. */
-	public static final Item BEACON_HEAD = register("beacon_head",
+	public static final DeferredItem<BeaconHeadItem> BEACON_HEAD = ITEMS.registerItem("beacon_head",
 			properties -> new BeaconHeadItem(properties, EquipmentSlot.HEAD),
-			new Item.Properties()
+			properties -> properties
 					.stacksTo(1)
 					.rarity(Rarity.RARE)
-					.component(ModComponents.BEACON_LEVEL, 1)
+					.component(ModComponents.BEACON_LEVEL.get(), 1)
 					.component(DataComponents.EQUIPPABLE, frame(EquipmentSlot.HEAD, SoundEvents.ARMOR_EQUIP_IRON)));
 
 	private ModItems() {
@@ -70,13 +70,7 @@ public final class ModItems {
 				.build();
 	}
 
-	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
-		Identifier id = ArmorBrackets.id(name);
-		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
-		return Registry.register(BuiltInRegistries.ITEM, id, factory.apply(properties.setId(key)));
-	}
-
-	/** Forces class loading so the items are registered. */
-	public static void init() {
+	public static void register(IEventBus modBus) {
+		ITEMS.register(modBus);
 	}
 }

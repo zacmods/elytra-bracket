@@ -11,10 +11,12 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.MinecraftServer;
 import org.jspecify.annotations.Nullable;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
  * Beacon Head: while worn (and only while worn) gives one beacon effect at level I or II.
@@ -41,46 +43,56 @@ public final class BeaconHeadHandler {
 	}
 
 	public static void register() {
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
-			if (server.getTickCount() % 20 != 0) {
-				return;
-			}
+		NeoForge.EVENT_BUS.addListener(BeaconHeadHandler::onServerTick);
+		NeoForge.EVENT_BUS.addListener(BeaconHeadHandler::onEquipmentChange);
+	}
 
-			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-				applyEffect(player, player.getItemBySlot(EquipmentSlot.HEAD));
-			}
-		});
+	private static void onServerTick(ServerTickEvent.Post event) {
+		MinecraftServer server = event.getServer();
 
-		// Taking the Beacon Head off removes its effect right away instead of letting it run out.
-		ServerEntityEvents.EQUIPMENT_CHANGE.register((entity, slot, previous, current) -> {
-			if (slot != EquipmentSlot.HEAD || !previous.is(ModItems.BEACON_HEAD)) {
-				return;
-			}
+		if (server.getTickCount() % 20 != 0) {
+			return;
+		}
 
-			Holder<MobEffect> oldEffect = getEffect(previous);
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			applyEffect(player, player.getItemBySlot(EquipmentSlot.HEAD));
+		}
+	}
 
-			if (oldEffect == null) {
-				return;
-			}
+	/** Taking the Beacon Head off removes its effect right away instead of letting it run out. */
+	private static void onEquipmentChange(LivingEquipmentChangeEvent event) {
+		LivingEntity entity = event.getEntity();
+		EquipmentSlot slot = event.getSlot();
+		ItemStack previous = event.getFrom();
+		ItemStack current = event.getTo();
 
-			// Still wearing a Beacon Head with the same power (for example, a helmet was just fitted): keep it.
-			if (current.is(ModItems.BEACON_HEAD) && oldEffect.equals(getEffect(current)) && getLevel(current) == getLevel(previous)) {
-				return;
-			}
+		if (slot != EquipmentSlot.HEAD || !previous.is(ModItems.BEACON_HEAD.get())) {
+			return;
+		}
 
-			MobEffectInstance active = entity.getEffect(oldEffect);
+		Holder<MobEffect> oldEffect = getEffect(previous);
 
-			if (active != null
-					&& active.isAmbient()
-					&& active.getAmplifier() == getLevel(previous) - 1
-					&& active.getDuration() <= EFFECT_DURATION) {
-				entity.removeEffect(oldEffect);
-			}
-		});
+		if (oldEffect == null) {
+			return;
+		}
+
+		// Still wearing a Beacon Head with the same power (for example, a helmet was just fitted): keep it.
+		if (current.is(ModItems.BEACON_HEAD.get()) && oldEffect.equals(getEffect(current)) && getLevel(current) == getLevel(previous)) {
+			return;
+		}
+
+		MobEffectInstance active = entity.getEffect(oldEffect);
+
+		if (active != null
+				&& active.isAmbient()
+				&& active.getAmplifier() == getLevel(previous) - 1
+				&& active.getDuration() <= EFFECT_DURATION) {
+			entity.removeEffect(oldEffect);
+		}
 	}
 
 	private static void applyEffect(LivingEntity entity, ItemStack head) {
-		if (!head.is(ModItems.BEACON_HEAD)) {
+		if (!head.is(ModItems.BEACON_HEAD.get())) {
 			return;
 		}
 
@@ -104,14 +116,14 @@ public final class BeaconHeadHandler {
 	}
 
 	public static ItemStack create(Identifier effect, int level) {
-		ItemStack stack = new ItemStack(ModItems.BEACON_HEAD);
-		stack.set(ModComponents.BEACON_EFFECT, effect);
-		stack.set(ModComponents.BEACON_LEVEL, level);
+		ItemStack stack = new ItemStack(ModItems.BEACON_HEAD.get());
+		stack.set(ModComponents.BEACON_EFFECT.get(), effect);
+		stack.set(ModComponents.BEACON_LEVEL.get(), level);
 		return stack;
 	}
 
 	public static @Nullable Holder<MobEffect> getEffect(ItemStack stack) {
-		Identifier id = stack.get(ModComponents.BEACON_EFFECT);
+		Identifier id = stack.get(ModComponents.BEACON_EFFECT.get());
 
 		if (id == null) {
 			return null;
@@ -127,7 +139,7 @@ public final class BeaconHeadHandler {
 	}
 
 	public static int getLevel(ItemStack stack) {
-		Integer level = stack.get(ModComponents.BEACON_LEVEL);
+		Integer level = stack.get(ModComponents.BEACON_LEVEL.get());
 
 		if (level == null) {
 			return 1;

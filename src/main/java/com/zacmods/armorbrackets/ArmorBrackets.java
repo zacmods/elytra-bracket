@@ -10,20 +10,28 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SlotAccess;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.event.player.UseItemCallback;
-import net.fabricmc.fabric.api.item.v1.ItemClickBehaviorCallback;
-import net.fabricmc.fabric.api.util.EventResult;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Armor Brackets: wearable frames that hold a normal armor piece and add something of their own.
@@ -33,7 +41,8 @@ import net.fabricmc.fabric.api.util.EventResult;
  *     <li>Beacon Head (head): holds a helmet and gives one beacon effect.</li>
  * </ul>
  */
-public class ArmorBrackets implements ModInitializer {
+@Mod(ArmorBrackets.MOD_ID)
+public class ArmorBrackets {
 	public static final String MOD_ID = "armorbrackets";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
@@ -41,39 +50,46 @@ public class ArmorBrackets implements ModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	@Override
-	public void onInitialize() {
-		// Order matters: components must exist before the items that use them as defaults.
-		ModComponents.init();
-		ModItems.init();
+	public ArmorBrackets(IEventBus modBus) {
+		// NeoForge registers data components before items, so the items can use them as defaults.
+		ModComponents.register(modBus);
+		ModItems.register(modBus);
+		modBus.addListener(ArmorBrackets::addToCreativeMenu);
 
 		OneUpHandler.register();
 		BeaconHeadHandler.register();
-		registerCreativeMenu();
-		registerInventoryClicks();
-		registerRightClickInHand();
-		registerArmorWear();
+		NeoForge.EVENT_BUS.addListener(ArmorBrackets::onInventoryClick);
+		NeoForge.EVENT_BUS.addListener(ArmorBrackets::onRightClickInHand);
+		NeoForge.EVENT_BUS.addListener(ArmorBrackets::onDamaged);
 
 		LOGGER.info("Armor Brackets loaded");
 	}
 
-	private static void registerCreativeMenu() {
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {
-			List<ItemStack> stacks = new ArrayList<>();
-			stacks.add(new ItemStack(ModItems.ELYTRA_BRACKET));
+	private static void addToCreativeMenu(BuildCreativeModeTabContentsEvent event) {
+		if (event.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) {
+			return;
+		}
 
-			ItemStack pants = new ItemStack(ModItems.ONE_UP_PANTS);
-			BracketLogic.setTotems(pants, 1);
-			stacks.add(pants);
+		List<ItemStack> stacks = new ArrayList<>();
+		stacks.add(new ItemStack(ModItems.ELYTRA_BRACKET.get()));
 
-			for (int level = 1; level <= 2; level++) {
-				for (Identifier effect : BeaconHeadHandler.EFFECTS) {
-					stacks.add(BeaconHeadHandler.create(effect, level));
-				}
+		ItemStack pants = new ItemStack(ModItems.ONE_UP_PANTS.get());
+		BracketLogic.setTotems(pants, 1);
+		stacks.add(pants);
+
+		for (int level = 1; level <= 2; level++) {
+			for (Identifier effect : BeaconHeadHandler.EFFECTS) {
+				stacks.add(BeaconHeadHandler.create(effect, level));
 			}
+		}
 
-			output.insertAfter(Items.ELYTRA, stacks);
-		});
+		// Right after the vanilla Elytra, in this order.
+		ItemStack previous = new ItemStack(Items.ELYTRA);
+
+		for (ItemStack stack : stacks) {
+			event.insertAfter(previous, stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+			previous = stack;
+		}
 	}
 
 	/**
@@ -85,53 +101,61 @@ public class ArmorBrackets implements ModInitializer {
 	 * </ul>
 	 * Left-click is untouched, so the bracket itself moves like any other item, contents and all.
 	 */
-	private static void registerInventoryClicks() {
-		ItemClickBehaviorCallback.EVENT.register((hoveredItem, hoveredSlot, carried, carriedAccess, clickAction, player) -> {
-			if (clickAction != ClickAction.SECONDARY || !BracketLogic.isBracket(hoveredItem)) {
-				return EventResult.PASS;
-			}
+	private static void onInventoryClick(ItemStackedOnOtherEvent event) {
+		if (handleInventoryClick(event.getStackedOnItem(), event.getSlot(), event.getCarriedItem(),
+				event.getCarriedSlotAccess(), event.getClickAction(), event.getPlayer())) {
+			// Handled: the container does nothing else with this click.
+			event.setCanceled(true);
+		}
+	}
 
-			// Skip slots the player cannot put things into, such as crafting result slots.
-			if (!hoveredSlot.mayPlace(hoveredItem)) {
-				return EventResult.PASS;
-			}
+	/** Returns true when the click was handled here and vanilla should do nothing more. */
+	private static boolean handleInventoryClick(ItemStack hoveredItem, Slot hoveredSlot, ItemStack carried,
+			SlotAccess carriedAccess, ClickAction clickAction, Player player) {
+		if (clickAction != ClickAction.SECONDARY || !BracketLogic.isBracket(hoveredItem)) {
+			return false;
+		}
 
-			if (carried.isEmpty()) {
-				ItemStack armor = BracketLogic.getArmor(hoveredItem);
+		// Skip slots the player cannot put things into, such as crafting result slots.
+		if (!hoveredSlot.mayPlace(hoveredItem)) {
+			return false;
+		}
 
-				if (!armor.isEmpty()) {
-					BracketLogic.setArmor(hoveredItem, ItemStack.EMPTY);
-					carriedAccess.set(armor);
-				} else if (BracketLogic.getTotems(hoveredItem) > 0) {
-					BracketLogic.setTotems(hoveredItem, BracketLogic.getTotems(hoveredItem) - 1);
-					carriedAccess.set(new ItemStack(Items.TOTEM_OF_UNDYING));
-				} else {
-					return EventResult.PASS;
-				}
-			} else if (BracketLogic.canHold(hoveredItem, carried)) {
-				ItemStack old = BracketLogic.getArmor(hoveredItem);
-				BracketLogic.setArmor(hoveredItem, carried.copy());
-				carriedAccess.set(old);
-			} else if (BracketLogic.holdsTotems(hoveredItem) && BracketLogic.isTotem(carried)) {
-				int totems = BracketLogic.getTotems(hoveredItem);
+		if (carried.isEmpty()) {
+			ItemStack armor = BracketLogic.getArmor(hoveredItem);
 
-				if (totems >= BracketLogic.MAX_TOTEMS) {
-					// Full: do nothing rather than swapping the pants onto the cursor.
-					return EventResult.DENY;
-				}
-
-				BracketLogic.setTotems(hoveredItem, totems + 1);
-				ItemStack rest = carried.copy();
-				rest.shrink(1);
-				carriedAccess.set(rest.isEmpty() ? ItemStack.EMPTY : rest);
+			if (!armor.isEmpty()) {
+				BracketLogic.setArmor(hoveredItem, ItemStack.EMPTY);
+				carriedAccess.set(armor);
+			} else if (BracketLogic.getTotems(hoveredItem) > 0) {
+				BracketLogic.setTotems(hoveredItem, BracketLogic.getTotems(hoveredItem) - 1);
+				carriedAccess.set(new ItemStack(Items.TOTEM_OF_UNDYING));
 			} else {
-				return EventResult.PASS;
+				return false;
+			}
+		} else if (BracketLogic.canHold(hoveredItem, carried)) {
+			ItemStack old = BracketLogic.getArmor(hoveredItem);
+			BracketLogic.setArmor(hoveredItem, carried.copy());
+			carriedAccess.set(old);
+		} else if (BracketLogic.holdsTotems(hoveredItem) && BracketLogic.isTotem(carried)) {
+			int totems = BracketLogic.getTotems(hoveredItem);
+
+			if (totems >= BracketLogic.MAX_TOTEMS) {
+				// Full: do nothing rather than swapping the pants onto the cursor.
+				return true;
 			}
 
-			hoveredSlot.setChanged();
-			playFitSound(player);
-			return EventResult.DENY;
-		});
+			BracketLogic.setTotems(hoveredItem, totems + 1);
+			ItemStack rest = carried.copy();
+			rest.shrink(1);
+			carriedAccess.set(rest.isEmpty() ? ItemStack.EMPTY : rest);
+		} else {
+			return false;
+		}
+
+		hoveredSlot.setChanged();
+		playFitSound(player);
+		return true;
 	}
 
 	/**
@@ -140,82 +164,92 @@ public class ArmorBrackets implements ModInitializer {
 	 * Undying while wearing 1-Up Pants adds a life. Sneak + right-click keeps the vanilla
 	 * behaviour of swapping the whole armor slot.
 	 */
-	private static void registerRightClickInHand() {
-		UseItemCallback.EVENT.register((player, level, hand) -> {
-			if (player.isSpectator() || player.isShiftKeyDown()) {
+	private static void onRightClickInHand(PlayerInteractEvent.RightClickItem event) {
+		InteractionResult result = handleRightClickInHand(event.getEntity(), event.getLevel(), event.getHand());
+
+		if (result != InteractionResult.PASS) {
+			event.setCanceled(true);
+			event.setCancellationResult(result);
+		}
+	}
+
+	private static InteractionResult handleRightClickInHand(Player player, Level level, InteractionHand hand) {
+		if (player.isSpectator() || player.isShiftKeyDown()) {
+			return InteractionResult.PASS;
+		}
+
+		ItemStack held = player.getItemInHand(hand);
+
+		if (BracketLogic.isTotem(held)) {
+			ItemStack pants = player.getItemBySlot(EquipmentSlot.LEGS);
+
+			if (!BracketLogic.holdsTotems(pants) || BracketLogic.getTotems(pants) >= BracketLogic.MAX_TOTEMS) {
 				return InteractionResult.PASS;
 			}
 
-			ItemStack held = player.getItemInHand(hand);
-
-			if (BracketLogic.isTotem(held)) {
-				ItemStack pants = player.getItemBySlot(EquipmentSlot.LEGS);
-
-				if (!BracketLogic.holdsTotems(pants) || BracketLogic.getTotems(pants) >= BracketLogic.MAX_TOTEMS) {
-					return InteractionResult.PASS;
-				}
-
-				if (!level.isClientSide()) {
-					BracketLogic.setTotems(pants, BracketLogic.getTotems(pants) + 1);
-					held.shrink(1);
-					playFitSound(player);
-				}
-
-				return InteractionResult.SUCCESS;
+			if (!level.isClientSide()) {
+				BracketLogic.setTotems(pants, BracketLogic.getTotems(pants) + 1);
+				held.shrink(1);
+				playFitSound(player);
 			}
 
-			for (EquipmentSlot slot : BracketLogic.BRACKET_SLOTS) {
-				ItemStack worn = player.getItemBySlot(slot);
+			return InteractionResult.SUCCESS;
+		}
 
-				if (!BracketLogic.canHold(worn, held)) {
-					continue;
-				}
+		for (EquipmentSlot slot : BracketLogic.BRACKET_SLOTS) {
+			ItemStack worn = player.getItemBySlot(slot);
 
-				if (!level.isClientSide()) {
-					ItemStack old = BracketLogic.getArmor(worn);
-					BracketLogic.setArmor(worn, held.copy());
-					player.setItemInHand(hand, old);
-					playFitSound(player);
-				}
-
-				return InteractionResult.SUCCESS;
+			if (!BracketLogic.canHold(worn, held)) {
+				continue;
 			}
 
-			return InteractionResult.PASS;
-		});
+			if (!level.isClientSide()) {
+				ItemStack old = BracketLogic.getArmor(worn);
+				BracketLogic.setArmor(worn, held.copy());
+				player.setItemInHand(hand, old);
+				playFitSound(player);
+			}
+
+			return InteractionResult.SUCCESS;
+		}
+
+		return InteractionResult.PASS;
 	}
 
 	/**
 	 * Brackets themselves never take armor damage, so the armor inside is worn down here,
 	 * the same way vanilla wears down normal armor.
 	 */
-	private static void registerArmorWear() {
-		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamageTaken, damageTaken, blocked) -> {
-			if (blocked || damageTaken <= 0.0F || source.typeHolder().is(DamageTypeTags.BYPASSES_ARMOR)) {
-				return;
+	private static void onDamaged(LivingDamageEvent.Post event) {
+		LivingEntity entity = event.getEntity();
+		DamageSource source = event.getSource();
+		// Damage that actually landed, after a shield and armor took their share.
+		float damageTaken = event.getInflictedDamage();
+
+		if (entity.level().isClientSide() || damageTaken <= 0.0F || source.typeHolder().is(DamageTypeTags.BYPASSES_ARMOR)) {
+			return;
+		}
+
+		int wear = (int) Math.max(1.0F, damageTaken / 4.0F);
+
+		for (EquipmentSlot slot : BracketLogic.BRACKET_SLOTS) {
+			ItemStack worn = entity.getItemBySlot(slot);
+
+			if (!BracketLogic.hasArmor(worn)) {
+				continue;
 			}
 
-			int wear = (int) Math.max(1.0F, damageTaken / 4.0F);
+			ItemStack armor = BracketLogic.getArmor(worn);
 
-			for (EquipmentSlot slot : BracketLogic.BRACKET_SLOTS) {
-				ItemStack worn = entity.getItemBySlot(slot);
-
-				if (!BracketLogic.hasArmor(worn)) {
-					continue;
-				}
-
-				ItemStack armor = BracketLogic.getArmor(worn);
-
-				if (!armor.isDamageableItem() || !armor.canBeHurtBy(source)) {
-					continue;
-				}
-
-				armor.hurtAndBreak(wear, entity, slot);
-
-				// If it broke, the copy is now empty and the bracket is cleared.
-				BracketLogic.setArmor(worn, armor);
+			if (!armor.isDamageableItem() || !armor.canBeHurtBy(source)) {
+				continue;
 			}
-		});
+
+			armor.hurtAndBreak(wear, entity, slot);
+
+			// If it broke, the copy is now empty and the bracket is cleared.
+			BracketLogic.setArmor(worn, armor);
+		}
 	}
 
 	private static void playFitSound(Player player) {

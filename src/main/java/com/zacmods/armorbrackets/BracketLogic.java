@@ -42,12 +42,12 @@ public final class BracketLogic {
 			return ItemStack.EMPTY;
 		}
 
-		StoredArmor stored = bracket.get(ModComponents.STORED_ARMOR);
+		StoredArmor stored = bracket.get(ModComponents.STORED_ARMOR.get());
 		return stored == null ? ItemStack.EMPTY : stored.toStack();
 	}
 
 	public static boolean hasArmor(ItemStack bracket) {
-		return isBracket(bracket) && bracket.has(ModComponents.STORED_ARMOR);
+		return isBracket(bracket) && bracket.has(ModComponents.STORED_ARMOR.get());
 	}
 
 	/**
@@ -74,31 +74,31 @@ public final class BracketLogic {
 	 */
 	public static void setArmor(ItemStack bracket, ItemStack armor) {
 		if (armor.isEmpty()) {
-			bracket.remove(ModComponents.STORED_ARMOR);
+			bracket.remove(ModComponents.STORED_ARMOR.get());
 			bracket.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder().build());
 			return;
 		}
 
-		bracket.set(ModComponents.STORED_ARMOR, StoredArmor.of(armor));
+		bracket.set(ModComponents.STORED_ARMOR.get(), StoredArmor.of(armor));
 
 		ItemAttributeModifiers modifiers = armor.get(DataComponents.ATTRIBUTE_MODIFIERS);
 		bracket.set(DataComponents.ATTRIBUTE_MODIFIERS, modifiers != null ? modifiers : ItemAttributeModifiers.builder().build());
 	}
 
 	public static boolean holdsTotems(ItemStack stack) {
-		return stack.is(ModItems.ONE_UP_PANTS);
+		return stack.is(ModItems.ONE_UP_PANTS.get());
 	}
 
 	public static int getTotems(ItemStack stack) {
-		Integer totems = stack.get(ModComponents.TOTEMS);
+		Integer totems = stack.get(ModComponents.TOTEMS.get());
 		return totems == null ? 0 : Math.max(0, totems);
 	}
 
 	public static void setTotems(ItemStack stack, int totems) {
 		if (totems <= 0) {
-			stack.remove(ModComponents.TOTEMS);
+			stack.remove(ModComponents.TOTEMS.get());
 		} else {
-			stack.set(ModComponents.TOTEMS, Math.min(totems, MAX_TOTEMS));
+			stack.set(ModComponents.TOTEMS.get(), Math.min(totems, MAX_TOTEMS));
 		}
 	}
 

@@ -17,31 +17,46 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import com.zacmods.armorbrackets.ArmorBrackets;
 import com.zacmods.armorbrackets.BeaconHeadHandler;
 import com.zacmods.armorbrackets.BracketLogic;
 import com.zacmods.armorbrackets.ModItems;
 
-/** Client side: tooltips, and the life counter beside the hearts while wearing 1-Up Pants. */
-public class ArmorBracketsClient implements ClientModInitializer {
+/**
+ * Client side: tooltips, and the life counter beside the hearts while wearing 1-Up Pants.
+ * NeoForge only loads this class on the client.
+ */
+@Mod(value = ArmorBrackets.MOD_ID, dist = Dist.CLIENT)
+public class ArmorBracketsClient {
 	private static final Identifier LIFE_ICON = ArmorBrackets.id("hud/life_counter");
 	/** Same size as a heart. */
 	private static final int ICON_SIZE = 9;
 	/** Hearts start 91 px left of the screen's centre; the icon sits one heart-width plus a gap before them. */
 	private static final int HEARTS_LEFT_OFFSET = 91;
+	/** The first row of hearts sits 39 px above the bottom of the screen. */
+	private static final int HEARTS_BOTTOM_OFFSET = 39;
 	private static final int GAP = 2;
 
-	@Override
-	public void onInitializeClient() {
-		ItemTooltipCallback.EVENT.register(ArmorBracketsClient::addTooltip);
-		HudElementRegistry.attachElementAfter(VanillaHudElements.HEALTH_BAR,
-				ArmorBrackets.id("life_counter"), ArmorBracketsClient::extractLifeCounter);
+	public ArmorBracketsClient(IEventBus modBus) {
+		modBus.addListener(ArmorBracketsClient::registerHudLayers);
+		NeoForge.EVENT_BUS.addListener(ArmorBracketsClient::onTooltip);
+	}
+
+	private static void registerHudLayers(RegisterHudLayersEvent event) {
+		event.registerAbove(VanillaHudLayers.PLAYER_HEALTH, ArmorBrackets.id("life_counter"),
+				ArmorBracketsClient::extractLifeCounter);
+	}
+
+	private static void onTooltip(ItemTooltipEvent event) {
+		addTooltip(event.getItemStack(), event.getContext(), event.getFlags(), event.getToolTip());
 	}
 
 	/** A small totem and "x3" just left of the hearts, one per stored life. */
@@ -49,8 +64,8 @@ public class ArmorBracketsClient implements ClientModInitializer {
 		Minecraft minecraft = Minecraft.getInstance();
 		Player player = minecraft.player;
 
-		// Only where hearts are shown (not Creative or Spectator). Hiding the HUD (F1) hides this too.
-		if (player == null || minecraft.gameMode == null || !minecraft.gameMode.canHurtPlayer()) {
+		// Only where hearts are shown (not Creative or Spectator), and not while the HUD is hidden (F1).
+		if (player == null || minecraft.options.hideGui || minecraft.gameMode == null || !minecraft.gameMode.canHurtPlayer()) {
 			return;
 		}
 
@@ -62,7 +77,7 @@ public class ArmorBracketsClient implements ClientModInitializer {
 		}
 
 		int iconX = graphics.guiWidth() / 2 - HEARTS_LEFT_OFFSET - ICON_SIZE - GAP;
-		int y = graphics.guiHeight() - HudStatusBarHeightRegistry.getHeight(VanillaHudElements.HEALTH_BAR);
+		int y = graphics.guiHeight() - HEARTS_BOTTOM_OFFSET;
 		graphics.blitSprite(GuiPipeline.TEXTURED, LIFE_ICON, iconX, y, ICON_SIZE, ICON_SIZE);
 
 		Font font = minecraft.font;
@@ -78,7 +93,7 @@ public class ArmorBracketsClient implements ClientModInitializer {
 
 		List<Component> extra = new ArrayList<>();
 
-		if (stack.is(ModItems.BEACON_HEAD)) {
+		if (stack.is(ModItems.BEACON_HEAD.get())) {
 			Holder<MobEffect> effect = BeaconHeadHandler.getEffect(stack);
 
 			if (effect == null) {
@@ -131,7 +146,7 @@ public class ArmorBracketsClient implements ClientModInitializer {
 			extra.add(Component.translatable("tooltip.armorbrackets.how_to_remove_totem").withStyle(ChatFormatting.DARK_GRAY));
 		}
 
-		if (stack.is(ModItems.BEACON_HEAD) && BeaconHeadHandler.getLevel(stack) < 2) {
+		if (stack.is(ModItems.BEACON_HEAD.get()) && BeaconHeadHandler.getLevel(stack) < 2) {
 			extra.add(Component.translatable("tooltip.armorbrackets.beacon_head.upgrade").withStyle(ChatFormatting.DARK_GRAY));
 		}
 

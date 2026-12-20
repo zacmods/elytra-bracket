@@ -1,10 +1,8 @@
 package com.zacmods.armorbrackets;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -13,11 +11,15 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 
 /**
  * 1-Up Pants: each Totem of Undying stored in the pants saves the wearer from death once,
  * exactly like holding a totem.
+ *
+ * <p>NeoForge fires {@link LivingDeathEvent} only after vanilla has already tried a Totem of Undying
+ * held in either hand, so a real totem in your hand always gets used first.
  */
 public final class OneUpHandler {
 	/** Entity event that plays the totem sound, particles and on-screen animation. */
@@ -27,32 +29,32 @@ public final class OneUpHandler {
 	}
 
 	public static void register() {
-		ServerLivingEntityEvents.ALLOW_DEATH.register(OneUpHandler::allowDeath);
+		NeoForge.EVENT_BUS.addListener(OneUpHandler::onDeath);
 	}
 
-	private static boolean allowDeath(LivingEntity entity, DamageSource source, float damage) {
-		// Totems never work against /kill or falling out of the world; neither do the pants.
-		if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-			return true;
+	private static void onDeath(LivingDeathEvent event) {
+		LivingEntity entity = event.getEntity();
+		DamageSource source = event.getSource();
+
+		if (entity.level().isClientSide()) {
+			return;
 		}
 
-		// A real totem in either hand gets used first, so the stored lives are saved for later.
-		for (InteractionHand hand : InteractionHand.values()) {
-			if (entity.getItemInHand(hand).has(DataComponents.DEATH_PROTECTION)) {
-				return true;
-			}
+		// Totems never work against /kill or falling out of the world; neither do the pants.
+		if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+			return;
 		}
 
 		ItemStack pants = entity.getItemBySlot(EquipmentSlot.LEGS);
 		int lives = BracketLogic.holdsTotems(pants) ? BracketLogic.getTotems(pants) : 0;
 
 		if (lives <= 0) {
-			return true;
+			return;
 		}
 
 		BracketLogic.setTotems(pants, lives - 1);
 		revive(entity);
-		return false;
+		event.setCanceled(true);
 	}
 
 	/** Same result as vanilla's Totem of Undying. */
