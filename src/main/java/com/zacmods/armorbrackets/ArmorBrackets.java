@@ -28,6 +28,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -223,8 +224,7 @@ public class ArmorBrackets {
 	private static void onDamaged(LivingDamageEvent.Post event) {
 		LivingEntity entity = event.getEntity();
 		DamageSource source = event.getSource();
-		// Damage that actually landed, after a shield and armor took their share.
-		float damageTaken = event.getInflictedDamage();
+		float damageTaken = damageAfterArmor(event);
 
 		if (entity.level().isClientSide() || damageTaken <= 0.0F || source.typeHolder().is(DamageTypeTags.BYPASSES_ARMOR)) {
 			return;
@@ -250,6 +250,18 @@ public class ArmorBrackets {
 			// If it broke, the copy is now empty and the bracket is cleared.
 			BracketLogic.setArmor(worn, armor);
 		}
+	}
+
+	/**
+	 * Damage that got through a shield, armor, Protection and Resistance (absorption hearts still count).
+	 * Worked out from the reductions because the event's own getters differ between NeoForge 26.1 builds.
+	 */
+	private static float damageAfterArmor(LivingDamageEvent.Post event) {
+		return event.getOriginalDamage()
+				- event.getBlockedDamage()
+				- event.getReduction(DamageContainer.Reduction.ARMOR)
+				- event.getReduction(DamageContainer.Reduction.ENCHANTMENTS)
+				- event.getReduction(DamageContainer.Reduction.MOB_EFFECTS);
 	}
 
 	private static void playFitSound(Player player) {
