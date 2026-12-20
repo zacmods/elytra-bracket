@@ -1,6 +1,6 @@
 # Armor Brackets
 
-By **ZacMods**. A NeoForge mod for Minecraft Java Edition 26.3. It needs NeoForge and nothing else. It does not use Curios or any extra slot mod.
+By **ZacMods**. A NeoForge mod for Minecraft Java Edition 26.2. It needs NeoForge and nothing else. It does not use Curios or any extra slot mod.
 
 This is the NeoForge branch. The Fabric version lives on `main`, and each loader and Minecraft version has its own branch (see [Branches](#branches)).
 
