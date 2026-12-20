@@ -86,6 +86,7 @@ GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot te
 - Optional mixins (the game still starts if a future update breaks them):
   - `EnchantmentHelper`, which applies the fitted armor's enchantments.
   - `ExperienceOrb`, which handles Mending for the fitted armor.
+  - `LivingEntity#checkTotemDeathProtection`, which lets 1-Up Pants save you at the same moment a held totem would. Without it, `LivingDeathEvent` still saves you, but the death sound plays first.
   - `ItemModelResolver`, which draws the armor in the icon.
 
 MIT License. Copyright (c) 2026 ZacMods.
