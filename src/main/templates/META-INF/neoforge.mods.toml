@@ -4,7 +4,7 @@ license="MIT"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="Armor Brackets"
-logoFile="assets/armorbrackets/icon.png"
+iconFile="assets/armorbrackets/icon.png"
 authors="ZacMods"
 description='''
 Wearable frames that hold your normal armor and add something extra: an Elytra Bracket that holds a chestplate, 1-Up Pants that store Totems of Undying as extra lives, and a Beacon Head that gives a beacon effect wherever you go.
