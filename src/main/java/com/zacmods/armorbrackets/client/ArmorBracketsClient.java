@@ -7,7 +7,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -20,8 +21,8 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
-import net.neoforged.neoforge.client.gui.VanillaHudLayers;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
@@ -46,12 +47,12 @@ public class ArmorBracketsClient {
 	private static final int GAP = 2;
 
 	public ArmorBracketsClient(IEventBus modBus) {
-		modBus.addListener(ArmorBracketsClient::registerHudLayers);
+		modBus.addListener(ArmorBracketsClient::registerGuiLayers);
 		NeoForge.EVENT_BUS.addListener(ArmorBracketsClient::onTooltip);
 	}
 
-	private static void registerHudLayers(RegisterHudLayersEvent event) {
-		event.registerAbove(VanillaHudLayers.PLAYER_HEALTH, ArmorBrackets.id("life_counter"),
+	private static void registerGuiLayers(RegisterGuiLayersEvent event) {
+		event.registerAbove(VanillaGuiLayers.PLAYER_HEALTH, ArmorBrackets.id("life_counter"),
 				ArmorBracketsClient::extractLifeCounter);
 	}
 
@@ -60,7 +61,7 @@ public class ArmorBracketsClient {
 	}
 
 	/** A small totem and "x3" just left of the hearts, one per stored life. */
-	private static void extractLifeCounter(GuiGraphicsExtractor graphics) {
+	private static void extractLifeCounter(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
 		Minecraft minecraft = Minecraft.getInstance();
 		Player player = minecraft.player;
 
@@ -78,7 +79,7 @@ public class ArmorBracketsClient {
 
 		int iconX = graphics.guiWidth() / 2 - HEARTS_LEFT_OFFSET - ICON_SIZE - GAP;
 		int y = graphics.guiHeight() - HEARTS_BOTTOM_OFFSET;
-		graphics.blitSprite(GuiPipeline.TEXTURED, LIFE_ICON, iconX, y, ICON_SIZE, ICON_SIZE);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LIFE_ICON, iconX, y, ICON_SIZE, ICON_SIZE);
 
 		Font font = minecraft.font;
 		String count = "x" + lives;
