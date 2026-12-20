@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         neo: ['26.1.2.130', '26.1.0.19-beta']
-    name: ${{ github.job }} (NeoForge ${{ matrix.neo }})
+    name: server (NeoForge ${{ matrix.neo }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -59,7 +59,7 @@ jobs:
       fail-fast: false
       matrix:
         neo: ['26.1.2.130', '26.1.0.19-beta']
-    name: ${{ github.job }} (NeoForge ${{ matrix.neo }})
+    name: client (NeoForge ${{ matrix.neo }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
