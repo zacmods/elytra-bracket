@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        neo: ['26.2.0.95']
+        neo: ['26.1.2.130', '26.1.0.19-beta']
     name: ${{ github.job }} (NeoForge ${{ matrix.neo }})
     steps:
       - uses: actions/checkout@v4
@@ -58,7 +58,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        neo: ['26.2.0.95']
+        neo: ['26.1.2.130', '26.1.0.19-beta']
     name: ${{ github.job }} (NeoForge ${{ matrix.neo }})
     steps:
       - uses: actions/checkout@v4

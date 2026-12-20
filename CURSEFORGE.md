@@ -12,10 +12,10 @@
 | Logo | `curseforge-logo-512.png` (512×512) |
 | License | MIT |
 | Distribution | Allow |
-| File | `armor-brackets-neoforge-1.0.0+26.2.jar` |
-| Display name | Armor Brackets 1.0.0 (NeoForge 26.2) |
+| File | `armor-brackets-neoforge-1.0.0+26.1.jar` |
+| Display name | Armor Brackets 1.0.0 (NeoForge 26.1) |
 | Release type | Release |
-| Game version | 26.2 |
+| Game versions | 26.1, 26.1.1 and 26.1.2 |
 | Mod loader | NeoForge |
 | Java | Java 25 |
 | Environment | Client and Server (both ticked: it is needed on both) |
