@@ -75,6 +75,9 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           DISPLAY: ':99'
+          # Under NeoForge on 26.4 the GLX path finds no matching visual on Xvfb, and the Vulkan
+          # backend skips CPU-only devices, so ask SDL to make the OpenGL context through EGL.
+          SDL_VIDEO_FORCE_EGL: '1'
         run: |
           chmod +x gradlew
           ./gradlew classes --console=plain -q -Pneo_version=${{ matrix.neo }}
