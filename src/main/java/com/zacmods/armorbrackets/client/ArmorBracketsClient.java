@@ -66,7 +66,8 @@ public class ArmorBracketsClient {
 		Player player = minecraft.player;
 
 		// Only where hearts are shown (not Creative or Spectator), and not while the HUD is hidden (F1).
-		if (player == null || minecraft.options.hideGui || minecraft.gameMode == null || !minecraft.gameMode.canHurtPlayer()) {
+		if (player == null || minecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden
+				|| minecraft.gameMode == null || !minecraft.gameMode.canHurtPlayer()) {
 			return;
 		}
 
