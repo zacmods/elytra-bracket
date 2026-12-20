@@ -1,6 +1,6 @@
 # Armor Brackets
 
-By **ZacMods**. A Fabric mod for Minecraft Java Edition 26.2. It needs Fabric API and nothing else. It does not use Trinkets, Curios or any extra slot mod.
+By **ZacMods**. A Fabric mod for Minecraft Java Edition 26.1, 26.1.1 and 26.1.2. It needs Fabric API and nothing else. It does not use Trinkets, Curios or any extra slot mod.
 
 A bracket is a frame that goes in a normal armor slot, holds your normal armor piece, and adds something of its own. The armor inside still shows on your character and still protects you.
 
