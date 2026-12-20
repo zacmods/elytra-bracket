@@ -13,17 +13,19 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+
+import com.zacmods.armorbrackets.item.BracketItem;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
-import net.fabricmc.fabric.api.item.v1.ItemClickBehaviorCallback;
-import net.fabricmc.fabric.api.util.EventResult;
 
 /**
  * Armor Brackets: wearable frames that hold a normal armor piece and add something of their own.
@@ -50,7 +52,6 @@ public class ArmorBrackets implements ModInitializer {
 		OneUpHandler.register();
 		BeaconHeadHandler.register();
 		registerCreativeMenu();
-		registerInventoryClicks();
 		registerRightClickInHand();
 		registerArmorWear();
 
@@ -84,54 +85,58 @@ public class ArmorBrackets implements ModInitializer {
 	 *     <li>with an empty cursor: takes the armor out; on empty 1-Up Pants, takes one totem out</li>
 	 * </ul>
 	 * Left-click is untouched, so the bracket itself moves like any other item, contents and all.
+	 *
+	 * <p>Fabric API for 26.1 has no ItemClickBehaviorCallback, so {@link BracketItem#overrideOtherStackedOnMe}
+	 * (the vanilla hook bundles use) calls this instead.
+	 *
+	 * @return true if the click was handled and vanilla should do nothing more
 	 */
-	private static void registerInventoryClicks() {
-		ItemClickBehaviorCallback.EVENT.register((hoveredItem, hoveredSlot, carried, carriedAccess, clickAction, player) -> {
-			if (clickAction != ClickAction.SECONDARY || !BracketLogic.isBracket(hoveredItem)) {
-				return EventResult.PASS;
-			}
+	public static boolean handleInventoryClick(ItemStack hoveredItem, Slot hoveredSlot, ItemStack carried,
+			SlotAccess carriedAccess, ClickAction clickAction, Player player) {
+		if (clickAction != ClickAction.SECONDARY || !BracketLogic.isBracket(hoveredItem)) {
+			return false;
+		}
 
-			// Skip slots the player cannot put things into, such as crafting result slots.
-			if (!hoveredSlot.mayPlace(hoveredItem)) {
-				return EventResult.PASS;
-			}
+		// Skip slots the player cannot put things into, such as crafting result slots.
+		if (!hoveredSlot.mayPlace(hoveredItem)) {
+			return false;
+		}
 
-			if (carried.isEmpty()) {
-				ItemStack armor = BracketLogic.getArmor(hoveredItem);
+		if (carried.isEmpty()) {
+			ItemStack armor = BracketLogic.getArmor(hoveredItem);
 
-				if (!armor.isEmpty()) {
-					BracketLogic.setArmor(hoveredItem, ItemStack.EMPTY);
-					carriedAccess.set(armor);
-				} else if (BracketLogic.getTotems(hoveredItem) > 0) {
-					BracketLogic.setTotems(hoveredItem, BracketLogic.getTotems(hoveredItem) - 1);
-					carriedAccess.set(new ItemStack(Items.TOTEM_OF_UNDYING));
-				} else {
-					return EventResult.PASS;
-				}
-			} else if (BracketLogic.canHold(hoveredItem, carried)) {
-				ItemStack old = BracketLogic.getArmor(hoveredItem);
-				BracketLogic.setArmor(hoveredItem, carried.copy());
-				carriedAccess.set(old);
-			} else if (BracketLogic.holdsTotems(hoveredItem) && BracketLogic.isTotem(carried)) {
-				int totems = BracketLogic.getTotems(hoveredItem);
-
-				if (totems >= BracketLogic.MAX_TOTEMS) {
-					// Full: do nothing rather than swapping the pants onto the cursor.
-					return EventResult.DENY;
-				}
-
-				BracketLogic.setTotems(hoveredItem, totems + 1);
-				ItemStack rest = carried.copy();
-				rest.shrink(1);
-				carriedAccess.set(rest.isEmpty() ? ItemStack.EMPTY : rest);
+			if (!armor.isEmpty()) {
+				BracketLogic.setArmor(hoveredItem, ItemStack.EMPTY);
+				carriedAccess.set(armor);
+			} else if (BracketLogic.getTotems(hoveredItem) > 0) {
+				BracketLogic.setTotems(hoveredItem, BracketLogic.getTotems(hoveredItem) - 1);
+				carriedAccess.set(new ItemStack(Items.TOTEM_OF_UNDYING));
 			} else {
-				return EventResult.PASS;
+				return false;
+			}
+		} else if (BracketLogic.canHold(hoveredItem, carried)) {
+			ItemStack old = BracketLogic.getArmor(hoveredItem);
+			BracketLogic.setArmor(hoveredItem, carried.copy());
+			carriedAccess.set(old);
+		} else if (BracketLogic.holdsTotems(hoveredItem) && BracketLogic.isTotem(carried)) {
+			int totems = BracketLogic.getTotems(hoveredItem);
+
+			if (totems >= BracketLogic.MAX_TOTEMS) {
+				// Full: do nothing rather than swapping the pants onto the cursor.
+				return true;
 			}
 
-			hoveredSlot.setChanged();
-			playFitSound(player);
-			return EventResult.DENY;
-		});
+			BracketLogic.setTotems(hoveredItem, totems + 1);
+			ItemStack rest = carried.copy();
+			rest.shrink(1);
+			carriedAccess.set(rest.isEmpty() ? ItemStack.EMPTY : rest);
+		} else {
+			return false;
+		}
+
+		hoveredSlot.setChanged();
+		playFitSound(player);
+		return true;
 	}
 
 	/**

@@ -67,6 +67,7 @@ GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot te
 
 - Data components: `armorbrackets:stored_armor`, `armorbrackets:totems`, `armorbrackets:beacon_effect`, `armorbrackets:beacon_level`.
 - Required client mixin: `HumanoidArmorLayer#renderArmorPiece` draws the fitted armor.
+- Inventory right-clicks use the vanilla `Item#overrideOtherStackedOnMe` hook (the one bundles use), because Fabric API for 26.1 has no `ItemClickBehaviorCallback`.
 - Optional mixins (the game still starts if a future update breaks them):
   - `EnchantmentHelper`, which applies the fitted armor's enchantments.
   - `ExperienceOrb`, which handles Mending for the fitted armor.

@@ -1,12 +1,17 @@
 package com.zacmods.armorbrackets.item;
 
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.SlotAccess;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
+import com.zacmods.armorbrackets.ArmorBrackets;
 import com.zacmods.armorbrackets.BracketLogic;
 
 /**
@@ -24,6 +29,13 @@ public class BracketItem extends Item {
 	/** The armor slot this bracket is worn in, and the kind of armor it accepts. */
 	public EquipmentSlot slot() {
 		return this.slot;
+	}
+
+	/** Right-clicking the bracket in an inventory fits or takes out armor and totems. */
+	@Override
+	public boolean overrideOtherStackedOnMe(ItemStack self, ItemStack other, Slot slot, ClickAction clickAction,
+			Player player, SlotAccess carriedItem) {
+		return ArmorBrackets.handleInventoryClick(self, slot, other, carriedItem, clickAction, player);
 	}
 
 	/** If a dropped bracket burns or is blown up, whatever it holds falls out instead of vanishing. */
