@@ -72,6 +72,7 @@ GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot te
 | `main` | Fabric | 26.4, 26.4.1 | `armor-brackets-1.0.0+26.4.jar` |
 | `mc-26.3` | Fabric | 26.3 | `armor-brackets-1.0.0+26.3.jar` |
 | `mc-26.2` | Fabric | 26.2 | `armor-brackets-1.0.0+26.2.jar` |
+| `mc-26.1` | Fabric | 26.1, 26.1.1, 26.1.2 | `armor-brackets-1.0.0+26.1.jar` |
 | `neoforge-26.4` | NeoForge | 26.4, 26.4.1 | `armor-brackets-neoforge-1.0.0+26.4.jar` |
 | `neoforge-26.3` | NeoForge | 26.3 | `armor-brackets-neoforge-1.0.0+26.3.jar` |
 | `neoforge-26.2` | NeoForge | 26.2 | `armor-brackets-neoforge-1.0.0+26.2.jar` |
