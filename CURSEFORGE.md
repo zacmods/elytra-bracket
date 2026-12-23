@@ -92,6 +92,7 @@ If a dropped bracket burns or gets blown up, the armor and totems inside drop ou
 - Minecraft 26.1 to 26.4.1 (pick the file for your version)
 - Fabric: Fabric Loader and [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
 - NeoForge: NeoForge for your Minecraft version, nothing else
+- Forge: Forge for your Minecraft version, nothing else
 - Java 25
 
 Install it on both the server and every player's client.
@@ -115,3 +116,7 @@ Each loader and Minecraft version has its own branch and its own jar. Upload eac
 | `neoforge-26.3` | `armor-brackets-neoforge-1.0.0+26.3.jar` | NeoForge | 26.3 |
 | `neoforge-26.2` | `armor-brackets-neoforge-1.0.0+26.2.jar` | NeoForge | 26.2 |
 | `neoforge-26.1` | `armor-brackets-neoforge-1.0.0+26.1.jar` | NeoForge | 26.1, 26.1.1, 26.1.2 |
+| `forge-26.4` | `armor-brackets-forge-1.0.0+26.4.jar` | Forge | 26.4, 26.4.1 |
+| `forge-26.3` | `armor-brackets-forge-1.0.0+26.3.jar` | Forge | 26.3 |
+| `forge-26.2` | `armor-brackets-forge-1.0.0+26.2.jar` | Forge | 26.2 |
+| `forge-26.1` | `armor-brackets-forge-1.0.0+26.1.jar` | Forge | 26.1, 26.1.1, 26.1.2 |
