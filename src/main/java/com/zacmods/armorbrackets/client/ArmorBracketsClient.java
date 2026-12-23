@@ -16,6 +16,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
@@ -58,8 +59,13 @@ public final class ArmorBracketsClient {
 				ForgeLayeredDraw.HOTBAR_AND_DECOS, ArmorBracketsClient::extractLifeCounter);
 	}
 
+	/**
+	 * The tooltip context comes from vanilla rather than the event: Forge 62 and 63 (Minecraft 26.1
+	 * and 26.1.1) have no {@code ItemTooltipEvent#getContext}.
+	 */
 	private static void onTooltip(ItemTooltipEvent event) {
-		addTooltip(event.getItemStack(), event.getContext(), event.getFlags(), event.getToolTip());
+		Item.TooltipContext context = Item.TooltipContext.of(Minecraft.getInstance().level);
+		addTooltip(event.getItemStack(), context, event.getFlags(), event.getToolTip());
 	}
 
 	/** A small totem and "x3" just left of the hearts, one per stored life. */
