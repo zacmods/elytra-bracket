@@ -2,6 +2,8 @@
 
 By **ZacMods**. A Fabric mod for Minecraft Java Edition 26.4. It needs Fabric API and nothing else. It does not use Trinkets, Curios or any extra slot mod.
 
+This is the Fabric branch for 26.4. Each loader and Minecraft version has its own branch (see [Branches](#branches)).
+
 A bracket is a frame that goes in a normal armor slot, holds your normal armor piece, and adds something of its own. The armor inside still shows on your character and still protects you.
 
 | Bracket | Slot | Holds | Adds |
@@ -62,6 +64,23 @@ A bracket is a frame that goes in a normal armor slot, holds your normal armor p
 ## Building and testing
 
 GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot test (`.github/workflows/boot-test.yml`) starts a real server and a real client with the mod, and fails if anything crashes or a mixin or data file doesn't load. To build on your own computer, install Java 25 and run `./gradlew build`. The jar ends up in `build/libs/`.
+
+## Branches
+
+| Branch | Loader | Minecraft | Jar |
+|---|---|---|---|
+| `main` | Fabric | 26.4, 26.4.1 | `armor-brackets-1.0.0+26.4.jar` |
+| `mc-26.3` | Fabric | 26.3 | `armor-brackets-1.0.0+26.3.jar` |
+| `mc-26.2` | Fabric | 26.2 | `armor-brackets-1.0.0+26.2.jar` |
+| `mc-26.1` | Fabric | 26.1, 26.1.1, 26.1.2 | `armor-brackets-1.0.0+26.1.jar` |
+| `neoforge-26.4` | NeoForge | 26.4, 26.4.1 | `armor-brackets-neoforge-1.0.0+26.4.jar` |
+| `neoforge-26.3` | NeoForge | 26.3 | `armor-brackets-neoforge-1.0.0+26.3.jar` |
+| `neoforge-26.2` | NeoForge | 26.2 | `armor-brackets-neoforge-1.0.0+26.2.jar` |
+| `neoforge-26.1` | NeoForge | 26.1, 26.1.1, 26.1.2 | `armor-brackets-neoforge-1.0.0+26.1.jar` |
+| `forge-26.4` | Forge | 26.4, 26.4.1 | `armor-brackets-forge-1.0.0+26.4.jar` |
+| `forge-26.3` | Forge | 26.3 | `armor-brackets-forge-1.0.0+26.3.jar` |
+| `forge-26.2` | Forge | 26.2 | `armor-brackets-forge-1.0.0+26.2.jar` |
+| `forge-26.1` | Forge | 26.1, 26.1.1, 26.1.2 | `armor-brackets-forge-1.0.0+26.1.jar` |
 
 ## Technical notes
 
