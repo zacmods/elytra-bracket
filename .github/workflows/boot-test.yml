@@ -33,6 +33,12 @@ jobs:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Make every mixin required for this test
+        # The shipped jar keeps three mixins optional so a future update can't stop the game from
+        # starting. Here they're all required, so one that no longer applies fails the test.
+        run: |
+          sed -i -e 's/"required": false/"required": true/' -e 's/"defaultRequire": 0/"defaultRequire": 1/' src/main/resources/*.mixins.json
+          grep -H -E '"required"|"defaultRequire"' src/main/resources/*.mixins.json
       - name: Boot a dedicated server
         run: |
           chmod +x gradlew
@@ -72,6 +78,12 @@ jobs:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Make every mixin required for this test
+        # The shipped jar keeps three mixins optional so a future update can't stop the game from
+        # starting. Here they're all required, so one that no longer applies fails the test.
+        run: |
+          sed -i -e 's/"required": false/"required": true/' -e 's/"defaultRequire": 0/"defaultRequire": 1/' src/main/resources/*.mixins.json
+          grep -H -E '"required"|"defaultRequire"' src/main/resources/*.mixins.json
       - name: Install a virtual display
         run: |
           sudo apt-get update -qq
