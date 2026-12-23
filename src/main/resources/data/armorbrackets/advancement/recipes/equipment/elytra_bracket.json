@@ -13,7 +13,7 @@
 		},
 		"has_the_recipe": {
 			"conditions": {
-				"recipes": "armorbrackets:elytra_bracket"
+				"recipe": "armorbrackets:elytra_bracket"
 			},
 			"trigger": "minecraft:recipe_unlocked"
 		}
