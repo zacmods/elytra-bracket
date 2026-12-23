@@ -5,7 +5,6 @@ import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.HolderSet;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.common.crafting.ingredients.AbstractIngredient;
@@ -21,11 +20,22 @@ import com.zacmods.armorbrackets.ModItems;
  */
 public class LevelOneBeaconHeadIngredient extends AbstractIngredient {
 	public static final MapCodec<LevelOneBeaconHeadIngredient> CODEC = MapCodec.unit(LevelOneBeaconHeadIngredient::new);
-	/** Nothing to send. Built lazily: this class loads before the Beacon Head item is registered. */
-	public static final StreamCodec<RegistryFriendlyByteBuf, LevelOneBeaconHeadIngredient> STREAM_CODEC =
-			StreamCodec.of((buffer, ingredient) -> {}, buffer -> new LevelOneBeaconHeadIngredient());
-	public static final IIngredientSerializer<LevelOneBeaconHeadIngredient> SERIALIZER =
-			IIngredientSerializer.simple(CODEC, STREAM_CODEC);
+	/** Nothing to send over the network. */
+	public static final IIngredientSerializer<LevelOneBeaconHeadIngredient> SERIALIZER = new IIngredientSerializer<>() {
+		@Override
+		public MapCodec<LevelOneBeaconHeadIngredient> codec() {
+			return CODEC;
+		}
+
+		@Override
+		public void write(RegistryFriendlyByteBuf buffer, LevelOneBeaconHeadIngredient value) {
+		}
+
+		@Override
+		public LevelOneBeaconHeadIngredient read(RegistryFriendlyByteBuf buffer) {
+			return new LevelOneBeaconHeadIngredient();
+		}
+	};
 
 	@SuppressWarnings("deprecation")
 	public LevelOneBeaconHeadIngredient() {

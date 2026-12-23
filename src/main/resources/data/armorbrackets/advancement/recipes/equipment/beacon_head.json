@@ -13,7 +13,7 @@
 		},
 		"has_the_recipe": {
 			"conditions": {
-				"recipes": "armorbrackets:beacon_head/speed"
+				"recipe": "armorbrackets:beacon_head/speed"
 			},
 			"trigger": "minecraft:recipe_unlocked"
 		}

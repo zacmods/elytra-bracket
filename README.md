@@ -1,6 +1,6 @@
 # Armor Brackets
 
-By **ZacMods**. A Forge mod for Minecraft Java Edition 26.4 and 26.4.1. It needs Forge and nothing else. It does not use Curios or any extra slot mod.
+By **ZacMods**. A Forge mod for Minecraft Java Edition 26.2. It needs Forge and nothing else. It does not use Curios or any extra slot mod.
 
 This is the Forge branch. The Fabric version lives on `main`, and each loader and Minecraft version has its own branch (see [Branches](#branches)).
 
@@ -63,7 +63,7 @@ A bracket is a frame that goes in a normal armor slot, holds your normal armor p
 
 ## Building and testing
 
-GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot test (`.github/workflows/boot-test.yml`) starts a real server and a real client with the mod on each supported Forge build (Forge 68 for 26.4.1, Forge 67 for 26.4), and fails if anything crashes or a mixin or data file doesn't load. To build on your own computer, install Java 25 and run `./gradlew build`. The jar ends up in `build/libs/`. `./gradlew runClient` and `./gradlew runServer` start the game with the mod.
+GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot test (`.github/workflows/boot-test.yml`) starts a real server and a real client with the mod on each supported Forge build (Forge 65), and fails if anything crashes or a mixin or data file doesn't load. To build on your own computer, install Java 25 and run `./gradlew build`. The jar ends up in `build/libs/`. `./gradlew runClient` and `./gradlew runServer` start the game with the mod.
 
 ## Branches
 
