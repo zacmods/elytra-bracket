@@ -23,8 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mc: '26.4.1', forge: '68.0.1' }
-          - { mc: '26.4', forge: '67.0.8' }
+          - { mc: '26.3', forge: '66.1.13' }
     name: server (Minecraft ${{ matrix.mc }}, Forge ${{ matrix.forge }})
     steps:
       - uses: actions/checkout@v4
@@ -68,8 +67,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mc: '26.4.1', forge: '68.0.1' }
-          - { mc: '26.4', forge: '67.0.8' }
+          - { mc: '26.3', forge: '66.1.13' }
     name: client (Minecraft ${{ matrix.mc }}, Forge ${{ matrix.forge }})
     steps:
       - uses: actions/checkout@v4
@@ -92,9 +90,6 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           DISPLAY: ':99'
-          # On 26.4 the GLX path finds no matching visual on Xvfb, and the Vulkan backend skips
-          # CPU-only devices, so ask SDL to make the OpenGL context through EGL.
-          SDL_VIDEO_FORCE_EGL: '1'
         run: |
           chmod +x gradlew
           ./gradlew classes --console=plain -Pminecraft_version=${{ matrix.mc }} -Pforge_version=${{ matrix.forge }}
