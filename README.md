@@ -77,6 +77,10 @@ GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot te
 | `neoforge-26.3` | NeoForge | 26.3 | `armor-brackets-neoforge-1.0.0+26.3.jar` |
 | `neoforge-26.2` | NeoForge | 26.2 | `armor-brackets-neoforge-1.0.0+26.2.jar` |
 | `neoforge-26.1` | NeoForge | 26.1, 26.1.1, 26.1.2 | `armor-brackets-neoforge-1.0.0+26.1.jar` |
+| `forge-26.4` | Forge | 26.4, 26.4.1 | `armor-brackets-forge-1.0.0+26.4.jar` |
+| `forge-26.3` | Forge | 26.3 | `armor-brackets-forge-1.0.0+26.3.jar` |
+| `forge-26.2` | Forge | 26.2 | `armor-brackets-forge-1.0.0+26.2.jar` |
+| `forge-26.1` | Forge | 26.1, 26.1.1, 26.1.2 | `armor-brackets-forge-1.0.0+26.1.jar` |
 
 ## Technical notes
 
