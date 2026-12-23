@@ -1,8 +1,8 @@
 # Armor Brackets
 
-By **ZacMods**. A NeoForge mod for Minecraft Java Edition 26.4 and 26.4.1. It needs NeoForge and nothing else. It does not use Curios or any extra slot mod.
+By **ZacMods**. A Forge mod for Minecraft Java Edition 26.4 and 26.4.1. It needs Forge and nothing else. It does not use Curios or any extra slot mod.
 
-This is the NeoForge branch. The Fabric version lives on `main`, and each loader and Minecraft version has its own branch (see [Branches](#branches)).
+This is the Forge branch. The Fabric version lives on `main`, and each loader and Minecraft version has its own branch (see [Branches](#branches)).
 
 A bracket is a frame that goes in a normal armor slot, holds your normal armor piece, and adds something of its own. The armor inside still shows on your character and still protects you.
 
@@ -63,7 +63,7 @@ A bracket is a frame that goes in a normal armor slot, holds your normal armor p
 
 ## Building and testing
 
-GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot test (`.github/workflows/boot-test.yml`) starts a real server and a real client with the mod on each supported NeoForge build, and fails if anything crashes or a mixin or data file doesn't load. To build on your own computer, install Java 25 and run `./gradlew build`. The jar ends up in `build/libs/`. `./gradlew runClient` and `./gradlew runServer` start the game with the mod.
+GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot test (`.github/workflows/boot-test.yml`) starts a real server and a real client with the mod on each supported Forge build (Forge 68 for 26.4.1, Forge 67 for 26.4), and fails if anything crashes or a mixin or data file doesn't load. To build on your own computer, install Java 25 and run `./gradlew build`. The jar ends up in `build/libs/`. `./gradlew runClient` and `./gradlew runServer` start the game with the mod.
 
 ## Branches
 
@@ -77,12 +77,19 @@ GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot te
 | `neoforge-26.3` | NeoForge | 26.3 | `armor-brackets-neoforge-1.0.0+26.3.jar` |
 | `neoforge-26.2` | NeoForge | 26.2 | `armor-brackets-neoforge-1.0.0+26.2.jar` |
 | `neoforge-26.1` | NeoForge | 26.1, 26.1.1, 26.1.2 | `armor-brackets-neoforge-1.0.0+26.1.jar` |
+| `forge-26.4` | Forge | 26.4, 26.4.1 | `armor-brackets-forge-1.0.0+26.4.jar` |
+| `forge-26.3` | Forge | 26.3 | `armor-brackets-forge-1.0.0+26.3.jar` |
+| `forge-26.2` | Forge | 26.2 | `armor-brackets-forge-1.0.0+26.2.jar` |
+| `forge-26.1` | Forge | 26.1, 26.1.1, 26.1.2 | `armor-brackets-forge-1.0.0+26.1.jar` |
 
 ## Technical notes
 
 - Data components: `armorbrackets:stored_armor`, `armorbrackets:totems`, `armorbrackets:beacon_effect`, `armorbrackets:beacon_level`.
-- NeoForge events used: `ItemStackedOnOtherEvent` (fitting armor in inventories), `PlayerInteractEvent.RightClickItem` (quick fit), `LivingDamageEvent.Post` (armor wear), `LivingDeathEvent` (1-Up Pants), `LivingEquipmentChangeEvent` and `ServerTickEvent` (Beacon Head), `ItemTooltipEvent` and a HUD layer above the hearts (client).
-- The Beacon Head level II recipe uses NeoForge's `neoforge:components` ingredient, so it only accepts level I heads.
+- Forge events used: `PlayerInteractEvent.RightClickItem` (quick fit), `LivingDamageEvent` (armor wear, damage after armor), `LivingDeathEvent` (1-Up Pants fallback), `LivingEquipmentChangeEvent` and `TickEvent.ServerTickEvent.Post` (Beacon Head), `BuildCreativeModeTabContentsEvent`, and on the client `ItemTooltipEvent` and `AddGuiOverlayLayersEvent` (a HUD layer after the hotbar group).
+- Fitting armor in inventories uses the vanilla `Item#overrideOtherStackedOnMe` hook, the one bundles use.
+- The Beacon Head level II recipe uses this mod's `armorbrackets:level_one_beacon_head` ingredient, so it only accepts level I heads. A Beacon Head with no `beacon_level` counts as level I.
+- Forge needs `pack.mcmeta` in the mod to load its data and assets; it carries the pack format of this Minecraft version.
+- Mixin configs are listed in the jar's manifest (`MixinConfigs`). They use `compatibilityLevel` `JAVA_21` because Forge's bundled Mixin doesn't know `JAVA_25` yet; the code itself is Java 25.
 - Required client mixin: `HumanoidArmorLayer#renderArmorPiece` draws the fitted armor.
 - Optional mixins (the game still starts if a future update breaks them):
   - `EnchantmentHelper`, which applies the fitted armor's enchantments.
