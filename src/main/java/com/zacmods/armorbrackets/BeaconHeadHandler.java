@@ -14,9 +14,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 import org.jspecify.annotations.Nullable;
 
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
 
 /**
  * Beacon Head: while worn (and only while worn) gives one beacon effect at level I or II.
@@ -43,12 +42,12 @@ public final class BeaconHeadHandler {
 	}
 
 	public static void register() {
-		NeoForge.EVENT_BUS.addListener(BeaconHeadHandler::onServerTick);
-		NeoForge.EVENT_BUS.addListener(BeaconHeadHandler::onEquipmentChange);
+		TickEvent.ServerTickEvent.Post.BUS.addListener(BeaconHeadHandler::onServerTick);
+		LivingEquipmentChangeEvent.BUS.addListener(BeaconHeadHandler::onEquipmentChange);
 	}
 
-	private static void onServerTick(ServerTickEvent.Post event) {
-		MinecraftServer server = event.getServer();
+	private static void onServerTick(TickEvent.ServerTickEvent.Post event) {
+		MinecraftServer server = event.server();
 
 		if (server.getTickCount() % 20 != 0) {
 			return;

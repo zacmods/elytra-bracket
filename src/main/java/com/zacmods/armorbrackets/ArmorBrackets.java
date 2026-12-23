@@ -25,14 +25,17 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.damagesource.DamageContainer;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+
+import com.zacmods.armorbrackets.client.ArmorBracketsClient;
+import com.zacmods.armorbrackets.item.BracketItem;
 
 /**
  * Armor Brackets: wearable frames that hold a normal armor piece and add something of their own.
@@ -51,17 +54,26 @@ public class ArmorBrackets {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	public ArmorBrackets(IEventBus modBus) {
-		// NeoForge registers data components before items, so the items can use them as defaults.
+	public ArmorBrackets(FMLJavaModLoadingContext context) {
+		BusGroup modBus = context.getModBusGroup();
 		ModComponents.register(modBus);
 		ModItems.register(modBus);
-		modBus.addListener(ArmorBrackets::addToCreativeMenu);
+		ModIngredients.register(modBus);
+		BuildCreativeModeTabContentsEvent.BUS.addListener(ArmorBrackets::addToCreativeMenu);
 
 		OneUpHandler.register();
 		BeaconHeadHandler.register();
-		NeoForge.EVENT_BUS.addListener(ArmorBrackets::onInventoryClick);
-		NeoForge.EVENT_BUS.addListener(ArmorBrackets::onRightClickInHand);
-		NeoForge.EVENT_BUS.addListener(ArmorBrackets::onDamaged);
+		PlayerInteractEvent.RightClickItem.BUS.addListener(ArmorBrackets::onRightClickInHand);
+		// Runs after every other listener, and only if nothing cancelled the damage.
+		LivingDamageEvent.BUS.addListener((LivingDamageEvent event, boolean cancelled) -> {
+			if (!cancelled) {
+				onDamaged(event);
+			}
+		});
+
+		if (FMLEnvironment.dist == Dist.CLIENT) {
+			ArmorBracketsClient.init();
+		}
 
 		LOGGER.info("Armor Brackets loaded");
 	}
@@ -88,7 +100,7 @@ public class ArmorBrackets {
 		ItemStack previous = new ItemStack(Items.ELYTRA);
 
 		for (ItemStack stack : stacks) {
-			event.insertAfter(previous, stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+			event.getEntries().putAfter(previous, stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 			previous = stack;
 		}
 	}
@@ -101,17 +113,12 @@ public class ArmorBrackets {
 	 *     <li>with an empty cursor: takes the armor out; on empty 1-Up Pants, takes one totem out</li>
 	 * </ul>
 	 * Left-click is untouched, so the bracket itself moves like any other item, contents and all.
+	 *
+	 * <p>{@link BracketItem#overrideOtherStackedOnMe} (the vanilla hook bundles use) calls this.
+	 *
+	 * @return true if the click was handled and vanilla should do nothing more
 	 */
-	private static void onInventoryClick(ItemStackedOnOtherEvent event) {
-		if (handleInventoryClick(event.getStackedOnItem(), event.getSlot(), event.getCarriedItem(),
-				event.getCarriedSlotAccess(), event.getClickAction(), event.getPlayer())) {
-			// Handled: the container does nothing else with this click.
-			event.setCanceled(true);
-		}
-	}
-
-	/** Returns true when the click was handled here and vanilla should do nothing more. */
-	private static boolean handleInventoryClick(ItemStack hoveredItem, Slot hoveredSlot, ItemStack carried,
+	public static boolean handleInventoryClick(ItemStack hoveredItem, Slot hoveredSlot, ItemStack carried,
 			SlotAccess carriedAccess, ClickAction clickAction, Player player) {
 		if (clickAction != ClickAction.SECONDARY || !BracketLogic.isBracket(hoveredItem)) {
 			return false;
@@ -165,13 +172,16 @@ public class ArmorBrackets {
 	 * Undying while wearing 1-Up Pants adds a life. Sneak + right-click keeps the vanilla
 	 * behaviour of swapping the whole armor slot.
 	 */
-	private static void onRightClickInHand(PlayerInteractEvent.RightClickItem event) {
+	/** @return true to cancel the event, so the held item's own right-click does not run as well */
+	private static boolean onRightClickInHand(PlayerInteractEvent.RightClickItem event) {
 		InteractionResult result = handleRightClickInHand(event.getEntity(), event.getLevel(), event.getHand());
 
-		if (result != InteractionResult.PASS) {
-			event.setCanceled(true);
-			event.setCancellationResult(result);
+		if (result == InteractionResult.PASS) {
+			return false;
 		}
+
+		event.setCancellationResult(result);
+		return true;
 	}
 
 	private static InteractionResult handleRightClickInHand(Player player, Level level, InteractionHand hand) {
@@ -221,10 +231,11 @@ public class ArmorBrackets {
 	 * Brackets themselves never take armor damage, so the armor inside is worn down here,
 	 * the same way vanilla wears down normal armor.
 	 */
-	private static void onDamaged(LivingDamageEvent.Post event) {
+	private static void onDamaged(LivingDamageEvent event) {
 		LivingEntity entity = event.getEntity();
 		DamageSource source = event.getSource();
-		float damageTaken = damageAfterArmor(event);
+		// Damage that got through a shield, armor, Protection, Resistance and absorption hearts.
+		float damageTaken = event.getAmount();
 
 		if (entity.level().isClientSide() || damageTaken <= 0.0F || source.typeHolder().is(DamageTypeTags.BYPASSES_ARMOR)) {
 			return;
@@ -250,18 +261,6 @@ public class ArmorBrackets {
 			// If it broke, the copy is now empty and the bracket is cleared.
 			BracketLogic.setArmor(worn, armor);
 		}
-	}
-
-	/**
-	 * Damage that got through a shield, armor, Protection and Resistance (absorption hearts still count).
-	 * Worked out from the reductions because the event's own getters differ between NeoForge 26.1 builds.
-	 */
-	private static float damageAfterArmor(LivingDamageEvent.Post event) {
-		return event.getOriginalDamage()
-				- event.getBlockedDamage()
-				- event.getReduction(DamageContainer.Reduction.ARMOR)
-				- event.getReduction(DamageContainer.Reduction.ENCHANTMENTS)
-				- event.getReduction(DamageContainer.Reduction.MOB_EFFECTS);
 	}
 
 	private static void playFitSound(Player player) {

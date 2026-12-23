@@ -11,8 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
 /**
  * 1-Up Pants: each Totem of Undying stored in the pants saves the wearer from death once,
@@ -30,17 +29,16 @@ public final class OneUpHandler {
 	}
 
 	public static void register() {
-		NeoForge.EVENT_BUS.addListener(OneUpHandler::onDeath);
+		LivingDeathEvent.BUS.addListener(OneUpHandler::onDeath);
 	}
 
 	/**
 	 * Fallback, in case {@code LivingEntityMixin} did not apply: still saves the wearer, but the
 	 * vanilla death sound has already played by the time this event fires.
 	 */
-	private static void onDeath(LivingDeathEvent event) {
-		if (useStoredLife(event.getEntity(), event.getSource())) {
-			event.setCanceled(true);
-		}
+	/** @return true to cancel the death */
+	private static boolean onDeath(LivingDeathEvent event) {
+		return useStoredLife(event.getEntity(), event.getSource());
 	}
 
 	/**

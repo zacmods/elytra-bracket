@@ -1,5 +1,8 @@
 package com.zacmods.armorbrackets;
 
+import java.util.function.Function;
+import java.util.function.UnaryOperator;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvent;
@@ -12,19 +15,20 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 import com.zacmods.armorbrackets.item.BeaconHeadItem;
 import com.zacmods.armorbrackets.item.BracketItem;
 
-/** The three brackets. NeoForge registers them during loading, so use {@code .get()} to reach the item. */
+/** The three brackets. Forge registers them during loading, so use {@code .get()} to reach the item. */
 public final class ModItems {
-	private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ArmorBrackets.MOD_ID);
+	private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ArmorBrackets.MOD_ID);
 
 	/** An elytra built as a frame that holds a chestplate. Same stats as a vanilla elytra. */
-	public static final DeferredItem<BracketItem> ELYTRA_BRACKET = ITEMS.registerItem("elytra_bracket",
+	public static final RegistryObject<BracketItem> ELYTRA_BRACKET = register("elytra_bracket",
 			properties -> new BracketItem(properties, EquipmentSlot.CHEST),
 			properties -> properties
 					.durability(432)
@@ -38,23 +42,31 @@ public final class ModItems {
 					.repairable(Items.PHANTOM_MEMBRANE));
 
 	/** Holds leggings and any number of Totems of Undying (up to 64), one life each. */
-	public static final DeferredItem<BracketItem> ONE_UP_PANTS = ITEMS.registerItem("one_up_pants",
+	public static final RegistryObject<BracketItem> ONE_UP_PANTS = register("one_up_pants",
 			properties -> new BracketItem(properties, EquipmentSlot.LEGS),
 			properties -> properties
 					.stacksTo(1)
 					.rarity(Rarity.RARE)
 					.component(DataComponents.EQUIPPABLE, frame(EquipmentSlot.LEGS, SoundEvents.ARMOR_EQUIP_GOLD)));
 
-	/** Holds a helmet and gives one beacon effect while worn. */
-	public static final DeferredItem<BeaconHeadItem> BEACON_HEAD = ITEMS.registerItem("beacon_head",
+	/**
+	 * Holds a helmet and gives one beacon effect while worn. A head with no
+	 * {@code armorbrackets:beacon_level} counts as level I (Forge registers items before
+	 * data components, so the level can't be a default component here).
+	 */
+	public static final RegistryObject<BeaconHeadItem> BEACON_HEAD = register("beacon_head",
 			properties -> new BeaconHeadItem(properties, EquipmentSlot.HEAD),
 			properties -> properties
 					.stacksTo(1)
 					.rarity(Rarity.RARE)
-					.component(ModComponents.BEACON_LEVEL.get(), 1)
 					.component(DataComponents.EQUIPPABLE, frame(EquipmentSlot.HEAD, SoundEvents.ARMOR_EQUIP_IRON)));
 
 	private ModItems() {
+	}
+
+	private static <I extends Item> RegistryObject<I> register(String name, Function<Item.Properties, I> factory,
+			UnaryOperator<Item.Properties> settings) {
+		return ITEMS.register(name, () -> factory.apply(settings.apply(new Item.Properties().setId(ITEMS.key(name)))));
 	}
 
 	/**
@@ -70,7 +82,7 @@ public final class ModItems {
 				.build();
 	}
 
-	public static void register(IEventBus modBus) {
+	public static void register(BusGroup modBus) {
 		ITEMS.register(modBus);
 	}
 }

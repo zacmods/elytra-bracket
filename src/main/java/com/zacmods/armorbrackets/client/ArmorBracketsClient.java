@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -17,13 +18,9 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
-import net.neoforged.neoforge.client.gui.VanillaHudLayers;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
+import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.zacmods.armorbrackets.ArmorBrackets;
 import com.zacmods.armorbrackets.BeaconHeadHandler;
@@ -32,10 +29,9 @@ import com.zacmods.armorbrackets.ModItems;
 
 /**
  * Client side: tooltips, and the life counter beside the hearts while wearing 1-Up Pants.
- * NeoForge only loads this class on the client.
+ * {@link ArmorBrackets} only calls {@link #init()} on the client.
  */
-@Mod(value = ArmorBrackets.MOD_ID, dist = Dist.CLIENT)
-public class ArmorBracketsClient {
+public final class ArmorBracketsClient {
 	private static final Identifier LIFE_ICON = ArmorBrackets.id("hud/life_counter");
 	/** Same size as a heart. */
 	private static final int ICON_SIZE = 9;
@@ -45,14 +41,21 @@ public class ArmorBracketsClient {
 	private static final int HEARTS_BOTTOM_OFFSET = 39;
 	private static final int GAP = 2;
 
-	public ArmorBracketsClient(IEventBus modBus) {
-		modBus.addListener(ArmorBracketsClient::registerHudLayers);
-		NeoForge.EVENT_BUS.addListener(ArmorBracketsClient::onTooltip);
+	private ArmorBracketsClient() {
 	}
 
-	private static void registerHudLayers(RegisterHudLayersEvent event) {
-		event.registerAbove(VanillaHudLayers.PLAYER_HEALTH, ArmorBrackets.id("life_counter"),
-				ArmorBracketsClient::extractLifeCounter);
+	public static void init() {
+		AddGuiOverlayLayersEvent.BUS.addListener(ArmorBracketsClient::addHudLayers);
+		ItemTooltipEvent.BUS.addListener(ArmorBracketsClient::onTooltip);
+	}
+
+	/**
+	 * Drawn right after the hotbar group (hotbar, hearts, food, XP). Forge skips that whole part of
+	 * the HUD while it is hidden (F1), so this layer is hidden with it.
+	 */
+	private static void addHudLayers(AddGuiOverlayLayersEvent event) {
+		event.getLayeredDraw().addAbove(ForgeLayeredDraw.PRE_SLEEP_STACK, ArmorBrackets.id("life_counter"),
+				ForgeLayeredDraw.HOTBAR_AND_DECOS, ArmorBracketsClient::extractLifeCounter);
 	}
 
 	private static void onTooltip(ItemTooltipEvent event) {
@@ -60,13 +63,12 @@ public class ArmorBracketsClient {
 	}
 
 	/** A small totem and "x3" just left of the hearts, one per stored life. */
-	private static void extractLifeCounter(GuiGraphicsExtractor graphics) {
+	private static void extractLifeCounter(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
 		Minecraft minecraft = Minecraft.getInstance();
 		Player player = minecraft.player;
 
-		// Only where hearts are shown (not Creative or Spectator), and not while the HUD is hidden (F1).
-		if (player == null || minecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden
-				|| minecraft.gameMode == null || !minecraft.gameMode.canHurtPlayer()) {
+		// Only where hearts are shown (not Creative or Spectator).
+		if (player == null || minecraft.gameMode == null || !minecraft.gameMode.canHurtPlayer()) {
 			return;
 		}
 

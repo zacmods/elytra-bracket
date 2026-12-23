@@ -1,58 +1,63 @@
 plugins {
-	id 'java-library'
-	id 'net.neoforged.moddev' version "${moddev_version}"
+	id 'java'
+	id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
 version = mod_version
 group = mod_group_id
 
 base {
-	archivesName = 'armor-brackets-neoforge'
+	archivesName = 'armor-brackets-forge'
 }
 
 // Minecraft 26.x ships Java 25 to players, so the mod targets Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
-neoForge {
-	version = project.neo_version
+// The mixin configs. Forge finds them through the jar's manifest; dev runs get them as arguments.
+def mixinConfigs = ['armorbrackets.mixins.json', 'armorbrackets.client.mixins.json', 'armorbrackets.client_icon.mixins.json']
 
+minecraft {
 	runs {
-		client {
-			client()
-		}
-
-		server {
-			server()
-			programArgument '--nogui'
-		}
-
 		configureEach {
-			logLevel = org.slf4j.event.Level.INFO
+			workingDir = layout.projectDirectory.dir('run')
+			systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+			mixinConfigs.each { args "--mixin.config=${it}" }
 		}
-	}
 
-	mods {
-		"${mod_id}" {
-			sourceSet(sourceSets.main)
+		register('client')
+
+		register('server') {
+			args '--nogui'
 		}
 	}
 }
 
-// Fills in the version numbers in META-INF/neoforge.mods.toml.
-var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+	annotationProcessor "net.minecraftforge:eventbus-validator:${eventbus_version}"
+}
+
+// Fills in the version numbers in META-INF/mods.toml.
+processResources {
 	var replaceProperties = [
 			minecraft_version_range: minecraft_version_range,
-			neo_version_range      : neo_version_range,
+			forge_version_range    : forge_version_range,
 			mod_id                 : mod_id,
 			mod_version            : mod_version,
 	]
 	inputs.properties replaceProperties
-	expand replaceProperties
-	from "src/main/templates"
-	into "build/generated/sources/modMetadata"
+
+	filesMatching('META-INF/mods.toml') {
+		expand replaceProperties
+	}
 }
-sourceSets.main.resources.srcDir generateModMetadata
-neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
@@ -62,6 +67,10 @@ tasks.withType(JavaCompile).configureEach {
 jar {
 	def projectName = project.name
 	inputs.property "projectName", projectName
+
+	manifest {
+		attributes['MixinConfigs'] = mixinConfigs.join(',')
+	}
 
 	from("LICENSE") {
 		rename { "${it}_$projectName" }

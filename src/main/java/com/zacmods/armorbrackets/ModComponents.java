@@ -8,9 +8,9 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Item data used by the brackets.
@@ -22,36 +22,36 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * </ul>
  * The last three are plain values so recipes (data packs) can set them directly.
  *
- * <p>NeoForge registers these during loading, so use {@code .get()} to reach the component type.
+ * <p>Forge registers these during loading, so use {@code .get()} to reach the component type.
  */
 public final class ModComponents {
-	private static final DeferredRegister.DataComponents COMPONENTS =
-			DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ArmorBrackets.MOD_ID);
+	private static final DeferredRegister<DataComponentType<?>> COMPONENTS =
+			DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, ArmorBrackets.MOD_ID);
 
-	public static final DeferredHolder<DataComponentType<?>, DataComponentType<StoredArmor>> STORED_ARMOR =
-			COMPONENTS.registerComponentType("stored_armor", builder -> builder
+	public static final RegistryObject<DataComponentType<StoredArmor>> STORED_ARMOR =
+			COMPONENTS.register("stored_armor", () -> DataComponentType.<StoredArmor>builder()
 					.persistent(StoredArmor.CODEC)
-					.networkSynchronized(StoredArmor.STREAM_CODEC));
+					.networkSynchronized(StoredArmor.STREAM_CODEC).build());
 
-	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> TOTEMS =
-			COMPONENTS.registerComponentType("totems", builder -> builder
+	public static final RegistryObject<DataComponentType<Integer>> TOTEMS =
+			COMPONENTS.register("totems", () -> DataComponentType.<Integer>builder()
 					.persistent(ExtraCodecs.NON_NEGATIVE_INT)
-					.networkSynchronized(ByteBufCodecs.VAR_INT));
+					.networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
-	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> BEACON_EFFECT =
-			COMPONENTS.registerComponentType("beacon_effect", builder -> builder
+	public static final RegistryObject<DataComponentType<Identifier>> BEACON_EFFECT =
+			COMPONENTS.register("beacon_effect", () -> DataComponentType.<Identifier>builder()
 					.persistent(Identifier.CODEC)
-					.networkSynchronized(Identifier.STREAM_CODEC));
+					.networkSynchronized(Identifier.STREAM_CODEC).build());
 
-	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> BEACON_LEVEL =
-			COMPONENTS.registerComponentType("beacon_level", builder -> builder
+	public static final RegistryObject<DataComponentType<Integer>> BEACON_LEVEL =
+			COMPONENTS.register("beacon_level", () -> DataComponentType.<Integer>builder()
 					.persistent(Codec.intRange(1, 2))
-					.networkSynchronized(ByteBufCodecs.VAR_INT));
+					.networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
 	private ModComponents() {
 	}
 
-	public static void register(IEventBus modBus) {
+	public static void register(BusGroup modBus) {
 		COMPONENTS.register(modBus);
 	}
 }

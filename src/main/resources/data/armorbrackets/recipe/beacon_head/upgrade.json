@@ -1,11 +1,7 @@
 {
 	"type": "minecraft:smithing_transform",
 	"base": {
-		"neoforge:ingredient_type": "neoforge:components",
-		"items": "armorbrackets:beacon_head",
-		"components": {
-			"armorbrackets:beacon_level": 1
-		}
+		"type": "armorbrackets:level_one_beacon_head"
 	},
 	"addition": "minecraft:nether_star",
 	"result": {
