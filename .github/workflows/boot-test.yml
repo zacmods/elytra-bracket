@@ -21,6 +21,8 @@ jobs:
         include:
           - mc: '1.21.10'
             fabric_api: '0.138.4+1.21.10'
+          - mc: '1.21.9'
+            fabric_api: '0.134.1+1.21.9'
     name: server (Minecraft ${{ matrix.mc }})
     steps:
       - uses: actions/checkout@v4
@@ -60,6 +62,8 @@ jobs:
         include:
           - mc: '1.21.10'
             fabric_api: '0.138.4+1.21.10'
+          - mc: '1.21.9'
+            fabric_api: '0.134.1+1.21.9'
     name: client (Minecraft ${{ matrix.mc }})
     steps:
       - uses: actions/checkout@v4
