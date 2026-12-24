@@ -21,7 +21,6 @@ import net.minecraft.world.item.ItemStack;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 
 import com.zacmods.armorbrackets.ArmorBrackets;
@@ -37,6 +36,11 @@ public class ArmorBracketsClient implements ClientModInitializer {
 	/** Hearts start 91 px left of the screen's centre; the icon sits one heart-width plus a gap before them. */
 	private static final int HEARTS_LEFT_OFFSET = 91;
 	private static final int GAP = 2;
+	/**
+	 * Vanilla draws the bottom row of hearts this far above the bottom of the screen. Fabric API for
+	 * 1.21.6 and 1.21.7 has no HudStatusBarHeightRegistry, so the branch uses vanilla's value on all three.
+	 */
+	private static final int HEARTS_FROM_BOTTOM = 39;
 
 	@Override
 	public void onInitializeClient() {
@@ -63,7 +67,7 @@ public class ArmorBracketsClient implements ClientModInitializer {
 		}
 
 		int iconX = graphics.guiWidth() / 2 - HEARTS_LEFT_OFFSET - ICON_SIZE - GAP;
-		int y = graphics.guiHeight() - HudStatusBarHeightRegistry.getHeight(VanillaHudElements.HEALTH_BAR);
+		int y = graphics.guiHeight() - HEARTS_FROM_BOTTOM;
 		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LIFE_ICON, iconX, y, ICON_SIZE, ICON_SIZE);
 
 		Font font = minecraft.font;
