@@ -11,7 +11,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import javax.annotation.Nullable;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -110,7 +109,7 @@ public final class BeaconHeadHandler {
 		return stack;
 	}
 
-	public static @Nullable Holder<MobEffect> getEffect(ItemStack stack) {
+	public static Holder<MobEffect> getEffect(ItemStack stack) {
 		ResourceLocation id = stack.get(ModComponents.BEACON_EFFECT);
 
 		if (id == null) {

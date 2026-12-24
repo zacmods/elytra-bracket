@@ -9,7 +9,6 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.equipment.Equippable;
-import javax.annotation.Nullable;
 
 import com.zacmods.armorbrackets.item.BracketItem;
 
@@ -32,7 +31,7 @@ public final class BracketLogic {
 	}
 
 	/** The slot a bracket is worn in, or null if this is not a bracket. */
-	public static @Nullable EquipmentSlot bracketSlot(ItemStack stack) {
+	public static EquipmentSlot bracketSlot(ItemStack stack) {
 		return stack.getItem() instanceof BracketItem bracket ? bracket.slot() : null;
 	}
 

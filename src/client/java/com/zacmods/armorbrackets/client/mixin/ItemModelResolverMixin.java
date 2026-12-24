@@ -1,7 +1,6 @@
 package com.zacmods.armorbrackets.client.mixin;
 
 import org.joml.Vector3f;
-import javax.annotation.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -34,7 +33,7 @@ public abstract class ItemModelResolverMixin {
 
 	@Inject(method = "appendItemLayers", at = @At("TAIL"))
 	private void armorbrackets$drawArmorInFrame(ItemStackRenderState output, ItemStack item, ItemDisplayContext displayContext,
-			@Nullable Level level, @Nullable ItemOwner owner, int seed, CallbackInfo ci) {
+			Level level, ItemOwner owner, int seed, CallbackInfo ci) {
 		if (!BracketLogic.hasArmor(item) || !((Object) output instanceof ItemStackRenderStateAccessor outputAccess)) {
 			return;
 		}
