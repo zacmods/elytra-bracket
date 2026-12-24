@@ -41,5 +41,10 @@ jobs:
           echo "===== HumanoidArmorLayer#render / renderArmorPiece calls"; javap -c -p -cp "$CP" net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer | grep -E 'renderArmorPiece|getItemBySlot|Method .*\.render' || true
           echo "===== HudElement / status bar registry (Fabric API)"; FAPI=$(find ~/.gradle .gradle -name 'fabric-rendering-v1*.jar' -path '*remapped*' | head -1); echo "$FAPI"; javap -cp "$FAPI" net.fabricmc.fabric.api.client.rendering.v1.HudLayerRegistrationCallback net.fabricmc.fabric.api.client.rendering.v1.LayeredDrawerWrapper net.fabricmc.fabric.api.client.rendering.v1.IdentifiedLayer 2>&1 | head -20 || true
           echo "===== RenderType gui"; javap -p -cp "$CP" net.minecraft.client.renderer.RenderType | grep -E 'guiTextured' || true
+          echo "===== Item render path (where the display transform and the -0.5 centring happen)"
+          for c in 'net.minecraft.client.renderer.item.ItemStackRenderState$LayerRenderState' net.minecraft.client.renderer.item.ItemStackRenderState; do
+            echo "--- $c"; javap -c -p -cp "$CP" "$c" | sed -n '/ render(com.mojang.blaze3d.vertex.PoseStack/,/^$/p' | grep -E 'invoke|ldc' || true
+          done
+          echo "--- GuiGraphics#renderItem"; javap -c -p -cp "$CP" net.minecraft.client.gui.GuiGraphics | sed -n '/void renderItem(net.minecraft.world.entity.LivingEntity/,/^$/p' | grep -E 'invoke|ldc' | head -40 || true
           echo "===== ItemEnchantments#addToTooltip"; javap -p -cp "$CP" net.minecraft.world.item.enchantment.ItemEnchantments | grep -E 'addToTooltip' || true
           echo "===== Item"; javap -p -cp "$CP" net.minecraft.world.item.Item | grep -E 'overrideOtherStackedOnMe|onDestroyed|class' || true
