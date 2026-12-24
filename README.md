@@ -1,6 +1,6 @@
 # Armor Brackets
 
-By **ZacMods**. A Fabric mod for Minecraft Java Edition 1.21.11. It needs Fabric API and nothing else. It does not use Trinkets, Curios or any extra slot mod.
+By **ZacMods**. A Fabric mod for Minecraft Java Edition 1.21.10. It needs Fabric API and nothing else. It does not use Trinkets, Curios or any extra slot mod.
 
 A bracket is a frame that goes in a normal armor slot, holds your normal armor piece, and adds something of its own. The armor inside still shows on your character and still protects you.
 
@@ -65,13 +65,13 @@ GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot te
 
 ## Technical notes
 
-- 1.21.11 is still obfuscated, so this branch builds with the remapping Loom plugin and Mojang's official mappings. The source keeps the same names as the 26.x branches.
+- 1.21.10 is still obfuscated, so this branch builds with the remapping Loom plugin and Mojang's official mappings. The source matches the 1.21.11 branch except that `Identifier` is still called `ResourceLocation`, and there are no `@Nullable` annotations (no annotation library is on 1.21.10's classpath).
 - Data components: `armorbrackets:stored_armor`, `armorbrackets:totems`, `armorbrackets:beacon_effect`, `armorbrackets:beacon_level`.
 - Required client mixin: `HumanoidArmorLayer#renderArmorPiece` draws the fitted armor.
-- Inventory right-clicks use the vanilla `Item#overrideOtherStackedOnMe` hook (the one bundles use), because Fabric API for 1.21.11 has no `ItemClickBehaviorCallback`.
+- Inventory right-clicks use the vanilla `Item#overrideOtherStackedOnMe` hook (the one bundles use), because Fabric API for 1.21.10 has no `ItemClickBehaviorCallback`.
 - Optional mixins (the game still starts if a future update breaks them):
   - `EnchantmentHelper`, which applies the fitted armor's enchantments.
   - `ExperienceOrb`, which handles Mending for the fitted armor.
-  - `ItemModelResolver`, which draws the armor in the icon. On 1.21.11 it shrinks the armor through the layer's `ItemTransform`, since per-layer matrices only arrived in 26.1.
+  - `ItemModelResolver`, which draws the armor in the icon. On 1.21.10 it shrinks the armor through the layer's `ItemTransform`, since per-layer matrices only arrived in 26.1.
 
 MIT License. Copyright (c) 2026 ZacMods.
