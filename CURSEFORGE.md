@@ -51,9 +51,9 @@ Fit your helmet and carry one beacon power with you: Speed, Haste, Jump Boost, S
 
 ## Recipes
 
-- **Elytra Bracket:** an Elytra and an Iron Chain, anywhere in a crafting grid. It keeps the elytra's damage, enchantments and name.
-- **1-Up Pants:** Iron Chains in a leggings shape, with a Totem of Undying in the top middle. They start with that 1 life.
-- **Beacon Head:** Iron Chains in a helmet shape, a Beacon in the top middle, and a block in the middle that picks the power:
+- **Elytra Bracket:** an Elytra and a Chain, anywhere in a crafting grid. It keeps the elytra's damage, enchantments and name.
+- **1-Up Pants:** Chains in a leggings shape, with a Totem of Undying in the top middle. They start with that 1 life.
+- **Beacon Head:** Chains in a helmet shape, a Beacon in the top middle, and a block in the middle that picks the power:
   - Emerald: Speed
   - Gold: Haste
   - Iron: Jump Boost

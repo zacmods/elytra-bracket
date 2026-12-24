@@ -2,7 +2,7 @@
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
-		"C": "minecraft:iron_chain",
+		"C": "minecraft:chain",
 		"T": "minecraft:totem_of_undying"
 	},
 	"pattern": [

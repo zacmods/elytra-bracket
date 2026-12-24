@@ -2,7 +2,7 @@
 	"type": "minecraft:crafting_transmute",
 	"category": "equipment",
 	"input": "minecraft:elytra",
-	"material": "minecraft:iron_chain",
+	"material": "minecraft:chain",
 	"result": {
 		"id": "armorbrackets:elytra_bracket"
 	}

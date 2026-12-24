@@ -12,14 +12,14 @@ A bracket is a frame that goes in a normal armor slot, holds your normal armor p
 
 ## Recipes
 
-- **Elytra Bracket:** an Elytra + an Iron Chain, anywhere in a crafting grid. The bracket keeps the elytra's damage, enchantments and name.
-- **1-Up Pants:** iron chains in a leggings shape with a Totem of Undying in the top middle. They come with that totem loaded, so they start at 1 life.
+- **Elytra Bracket:** an Elytra + a Chain, anywhere in a crafting grid. The bracket keeps the elytra's damage, enchantments and name.
+- **1-Up Pants:** chains in a leggings shape with a Totem of Undying in the top middle. They come with that totem loaded, so they start at 1 life.
   ```
   C T C
   C   C
   C   C
   ```
-- **Beacon Head:** iron chains in a helmet shape, a Beacon on top, and a block in the middle that picks the power:
+- **Beacon Head:** chains in a helmet shape, a Beacon on top, and a block in the middle that picks the power:
   ```
   C B C
   C M C

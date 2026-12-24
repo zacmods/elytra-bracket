@@ -3,7 +3,7 @@
 	"category": "equipment",
 	"group": "beacon_head",
 	"key": {
-		"C": "minecraft:iron_chain",
+		"C": "minecraft:chain",
 		"B": "minecraft:beacon",
 		"M": "minecraft:gold_block"
 	},
