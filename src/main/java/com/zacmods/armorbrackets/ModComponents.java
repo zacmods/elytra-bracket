@@ -6,7 +6,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 
 /**
@@ -32,10 +32,10 @@ public final class ModComponents {
 					.networkSynchronized(ByteBufCodecs.VAR_INT)
 					.build());
 
-	public static final DataComponentType<Identifier> BEACON_EFFECT = register("beacon_effect",
-			DataComponentType.<Identifier>builder()
-					.persistent(Identifier.CODEC)
-					.networkSynchronized(Identifier.STREAM_CODEC)
+	public static final DataComponentType<ResourceLocation> BEACON_EFFECT = register("beacon_effect",
+			DataComponentType.<ResourceLocation>builder()
+					.persistent(ResourceLocation.CODEC)
+					.networkSynchronized(ResourceLocation.STREAM_CODEC)
 					.build());
 
 	public static final DataComponentType<Integer> BEACON_LEVEL = register("beacon_level",

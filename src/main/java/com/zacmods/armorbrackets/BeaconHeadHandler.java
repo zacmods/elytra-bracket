@@ -4,7 +4,7 @@ import java.util.List;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -22,13 +22,13 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
  */
 public final class BeaconHeadHandler {
 	/** The six beacon powers, in the order they appear in the creative menu. */
-	public static final List<Identifier> EFFECTS = List.of(
-			Identifier.withDefaultNamespace("speed"),
-			Identifier.withDefaultNamespace("haste"),
-			Identifier.withDefaultNamespace("resistance"),
-			Identifier.withDefaultNamespace("jump_boost"),
-			Identifier.withDefaultNamespace("strength"),
-			Identifier.withDefaultNamespace("regeneration"));
+	public static final List<ResourceLocation> EFFECTS = List.of(
+			ResourceLocation.withDefaultNamespace("speed"),
+			ResourceLocation.withDefaultNamespace("haste"),
+			ResourceLocation.withDefaultNamespace("resistance"),
+			ResourceLocation.withDefaultNamespace("jump_boost"),
+			ResourceLocation.withDefaultNamespace("strength"),
+			ResourceLocation.withDefaultNamespace("regeneration"));
 
 	/** How long each refresh of the effect lasts, in ticks (15 seconds). */
 	private static final int EFFECT_DURATION = 300;
@@ -103,7 +103,7 @@ public final class BeaconHeadHandler {
 		}
 	}
 
-	public static ItemStack create(Identifier effect, int level) {
+	public static ItemStack create(ResourceLocation effect, int level) {
 		ItemStack stack = new ItemStack(ModItems.BEACON_HEAD);
 		stack.set(ModComponents.BEACON_EFFECT, effect);
 		stack.set(ModComponents.BEACON_LEVEL, level);
@@ -111,7 +111,7 @@ public final class BeaconHeadHandler {
 	}
 
 	public static @Nullable Holder<MobEffect> getEffect(ItemStack stack) {
-		Identifier id = stack.get(ModComponents.BEACON_EFFECT);
+		ResourceLocation id = stack.get(ModComponents.BEACON_EFFECT);
 
 		if (id == null) {
 			return null;

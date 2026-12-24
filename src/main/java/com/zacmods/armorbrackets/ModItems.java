@@ -7,7 +7,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -71,7 +71,7 @@ public final class ModItems {
 	}
 
 	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
-		Identifier id = ArmorBrackets.id(name);
+		ResourceLocation id = ArmorBrackets.id(name);
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
 		return Registry.register(BuiltInRegistries.ITEM, id, factory.apply(properties.setId(key)));
 	}
