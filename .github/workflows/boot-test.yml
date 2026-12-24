@@ -19,17 +19,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - mc: '26.1.2'
-            fabric_api: '0.155.5+26.1.2'
-          - mc: '26.1'
-            fabric_api: '0.145.1+26.1'
+          - mc: '1.21.11'
+            fabric_api: '0.141.5+1.21.11'
     name: server (Minecraft ${{ matrix.mc }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - name: Boot a dedicated server
         run: |
@@ -60,17 +58,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - mc: '26.1.2'
-            fabric_api: '0.155.5+26.1.2'
-          - mc: '26.1'
-            fabric_api: '0.145.1+26.1'
+          - mc: '1.21.11'
+            fabric_api: '0.141.5+1.21.11'
     name: client (Minecraft ${{ matrix.mc }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - name: Install a virtual display
         run: |

@@ -23,7 +23,7 @@ import net.minecraft.world.item.Items;
 import com.zacmods.armorbrackets.item.BracketItem;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 
@@ -59,7 +59,7 @@ public class ArmorBrackets implements ModInitializer {
 	}
 
 	private static void registerCreativeMenu() {
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
 			List<ItemStack> stacks = new ArrayList<>();
 			stacks.add(new ItemStack(ModItems.ELYTRA_BRACKET));
 
@@ -73,7 +73,7 @@ public class ArmorBrackets implements ModInitializer {
 				}
 			}
 
-			output.insertAfter(Items.ELYTRA, stacks);
+			entries.addAfter(Items.ELYTRA, stacks);
 		});
 	}
 
@@ -86,7 +86,7 @@ public class ArmorBrackets implements ModInitializer {
 	 * </ul>
 	 * Left-click is untouched, so the bracket itself moves like any other item, contents and all.
 	 *
-	 * <p>Fabric API for 26.1 has no ItemClickBehaviorCallback, so {@link BracketItem#overrideOtherStackedOnMe}
+	 * <p>Fabric API for 1.21.11 has no ItemClickBehaviorCallback, so {@link BracketItem#overrideOtherStackedOnMe}
 	 * (the vanilla hook bundles use) calls this instead.
 	 *
 	 * @return true if the click was handled and vanilla should do nothing more
