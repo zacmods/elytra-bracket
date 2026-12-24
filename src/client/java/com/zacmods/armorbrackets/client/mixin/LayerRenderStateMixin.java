@@ -43,10 +43,10 @@ public abstract class LayerRenderStateMixin implements ShrinkableLayer {
 	private void armorbrackets$shrinkStart(PoseStack poseStack, MultiBufferSource bufferSource, int light, int overlay, CallbackInfo ci) {
 		if (this.armorbrackets$shrunk) {
 			poseStack.pushPose();
-			// The model is drawn in a 0..1 cube here; scale it around the cube's centre.
-			poseStack.translate(0.5F, 0.5F, 0.5F + ARMORBRACKETS_Z_NUDGE);
+			// render() applies the display transform and centres the model on the origin after this,
+			// so scaling about the origin shrinks the armor around the middle of the icon.
+			poseStack.translate(0.0F, 0.0F, ARMORBRACKETS_Z_NUDGE);
 			poseStack.scale(ARMORBRACKETS_SCALE, ARMORBRACKETS_SCALE, ARMORBRACKETS_SCALE);
-			poseStack.translate(-0.5F, -0.5F, -0.5F);
 		}
 	}
 
