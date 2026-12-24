@@ -33,7 +33,9 @@ jobs:
             net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer ; do
             echo "===== $c"; javap -p -cp "$CP" "$c" || true
           done
-          echo "===== EnchantmentHelper"; javap -p -cp "$CP" net.minecraft.world.item.enchantment.EnchantmentHelper | grep -E 'runIterationOnEquipment|class' || true
+          echo "===== EnchantmentHelper"; javap -p -cp "$CP" net.minecraft.world.item.enchantment.EnchantmentHelper | grep -E 'runIterationOnEquipment|forEachModifier|class' || true
+          echo "===== EnchantmentHelper#runIterationOnEquipment(LivingEntity, ...) body"
+          javap -c -p -cp "$CP" net.minecraft.world.item.enchantment.EnchantmentHelper | sed -n '/static void runIterationOnEquipment(net.minecraft.world.entity.LivingEntity/,/^$/p' | grep -E 'invoke' || true
           echo "===== ExperienceOrb"; javap -p -cp "$CP" net.minecraft.world.entity.ExperienceOrb | grep -E 'repair|class' || true
           echo "===== GuiGraphics"; javap -p -cp "$CP" net.minecraft.client.gui.GuiGraphics | grep -E 'drawString|blitSprite|guiWidth|class' || true
           echo "===== Item"; javap -p -cp "$CP" net.minecraft.world.item.Item | grep -E 'overrideOtherStackedOnMe|onDestroyed|class' || true
