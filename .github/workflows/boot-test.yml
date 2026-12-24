@@ -19,12 +19,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - mc: '1.21.8'
-            fabric_api: '0.136.1+1.21.8'
-          - mc: '1.21.7'
-            fabric_api: '0.129.0+1.21.7'
-          - mc: '1.21.6'
-            fabric_api: '0.128.2+1.21.6'
+          - mc: '1.21.5'
+            fabric_api: '0.127.1+1.21.5'
     name: server (Minecraft ${{ matrix.mc }})
     steps:
       - uses: actions/checkout@v4
@@ -62,12 +58,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - mc: '1.21.8'
-            fabric_api: '0.136.1+1.21.8'
-          - mc: '1.21.7'
-            fabric_api: '0.129.0+1.21.7'
-          - mc: '1.21.6'
-            fabric_api: '0.128.2+1.21.6'
+          - mc: '1.21.5'
+            fabric_api: '0.127.1+1.21.5'
     name: client (Minecraft ${{ matrix.mc }})
     steps:
       - uses: actions/checkout@v4

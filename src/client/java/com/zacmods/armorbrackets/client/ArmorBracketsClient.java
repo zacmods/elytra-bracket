@@ -8,7 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -20,9 +20,8 @@ import net.minecraft.world.item.ItemStack;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.fabricmc.fabric.api.client.rendering.v1.HudLayerRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.IdentifiedLayer;
 
 import com.zacmods.armorbrackets.ArmorBrackets;
 import com.zacmods.armorbrackets.BeaconHeadHandler;
@@ -37,12 +36,15 @@ public class ArmorBracketsClient implements ClientModInitializer {
 	/** Hearts start 91 px left of the screen's centre; the icon sits one heart-width plus a gap before them. */
 	private static final int HEARTS_LEFT_OFFSET = 91;
 	private static final int GAP = 2;
+	/** Vanilla draws the bottom row of hearts this far above the bottom of the screen. */
+	private static final int HEARTS_FROM_BOTTOM = 39;
 
 	@Override
 	public void onInitializeClient() {
 		ItemTooltipCallback.EVENT.register(ArmorBracketsClient::addTooltip);
-		HudElementRegistry.attachElementAfter(VanillaHudElements.HEALTH_BAR,
-				ArmorBrackets.id("life_counter"), ArmorBracketsClient::renderLifeCounter);
+		// Fabric API for 1.21.5 has no HudElementRegistry yet; the hearts are part of the hotbar layer.
+		HudLayerRegistrationCallback.EVENT.register(layers -> layers.attachLayerAfter(IdentifiedLayer.HOTBAR_AND_BARS,
+				ArmorBrackets.id("life_counter"), ArmorBracketsClient::renderLifeCounter));
 	}
 
 	/** A small totem and "x3" just left of the hearts, one per stored life. */
@@ -63,8 +65,8 @@ public class ArmorBracketsClient implements ClientModInitializer {
 		}
 
 		int iconX = graphics.guiWidth() / 2 - HEARTS_LEFT_OFFSET - ICON_SIZE - GAP;
-		int y = graphics.guiHeight() - HudStatusBarHeightRegistry.getHeight(VanillaHudElements.HEALTH_BAR);
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LIFE_ICON, iconX, y, ICON_SIZE, ICON_SIZE);
+		int y = graphics.guiHeight() - HEARTS_FROM_BOTTOM;
+		graphics.blitSprite(RenderType::guiTextured, LIFE_ICON, iconX, y, ICON_SIZE, ICON_SIZE);
 
 		Font font = minecraft.font;
 		String count = "x" + lives;
