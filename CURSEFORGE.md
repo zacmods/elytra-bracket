@@ -12,12 +12,12 @@
 | Logo | `curseforge-logo-512.png` (512×512) |
 | License | MIT |
 | Distribution | Allow |
-| File | `armor-brackets-1.0.0+26.1.jar` |
-| Display name | Armor Brackets 1.0.0 (26.1) |
+| File | `armor-brackets-1.0.0+1.21.11.jar` |
+| Display name | Armor Brackets 1.0.0 (1.21.11) |
 | Release type | Release |
-| Game versions | 26.1, 26.1.1 and 26.1.2 |
+| Game versions | 1.21.11 |
 | Mod loader | Fabric |
-| Java | Java 25 |
+| Java | Java 21 |
 | Environment | Client and Server (both ticked: it is needed on both) |
 | Relations | Fabric API, Required Dependency |
 
@@ -89,10 +89,10 @@ If a dropped bracket burns or gets blown up, the armor and totems inside drop ou
 
 ## Requirements
 
-- Minecraft 26.1, 26.1.1 or 26.1.2
+- Minecraft 1.21.11
 - Fabric Loader
 - [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
-- Java 25
+- Java 21
 
 Install it on both the server and every player's client.
 ```
