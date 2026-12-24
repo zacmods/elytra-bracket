@@ -9,7 +9,7 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.equipment.Equippable;
-import org.jspecify.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import com.zacmods.armorbrackets.item.BracketItem;
 
