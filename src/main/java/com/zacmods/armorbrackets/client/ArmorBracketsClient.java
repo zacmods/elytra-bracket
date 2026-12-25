@@ -135,7 +135,7 @@ public final class ArmorBracketsClient {
 		} else {
 			extra.add(Component.translatable("tooltip.armorbrackets.holding", armor.getHoverName()).withStyle(ChatFormatting.GRAY));
 			armor.getEnchantments().addToTooltip(context,
-					line -> extra.add(Component.literal("  ").append(line)), flag, armor.getComponents());
+					line -> extra.add(Component.literal("  ").append(line)), flag);
 
 			if (armor.isDamageableItem()) {
 				int max = armor.getMaxDamage();

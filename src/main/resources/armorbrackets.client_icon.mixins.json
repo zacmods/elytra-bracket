@@ -6,7 +6,7 @@
 	"client": [
 		"ItemModelResolverMixin",
 		"ItemStackRenderStateAccessor",
-		"LayerRenderStateAccessor"
+		"LayerRenderStateMixin"
 	],
 	"injectors": {
 		"defaultRequire": 0
