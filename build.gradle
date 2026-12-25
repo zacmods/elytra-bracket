@@ -10,8 +10,8 @@ base {
 	archivesName = 'armor-brackets-forge'
 }
 
-// Minecraft 26.x ships Java 25 to players, so the mod targets Java 25.
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+// Minecraft 1.20.5 to 1.21.11 ships Java 21 to players, so the mod targets Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 // The mixin configs. Forge finds them through the jar's manifest; dev runs get them as arguments.
 def mixinConfigs = ['armorbrackets.mixins.json', 'armorbrackets.client.mixins.json', 'armorbrackets.client_icon.mixins.json']
@@ -61,7 +61,7 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
-	options.release = 25
+	options.release = 21
 }
 
 jar {

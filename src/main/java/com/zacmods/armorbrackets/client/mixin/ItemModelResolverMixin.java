@@ -1,11 +1,13 @@
 package com.zacmods.armorbrackets.client.mixin;
 
+import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import net.minecraft.client.renderer.block.model.ItemTransform;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState.LayerRenderState;
@@ -47,11 +49,19 @@ public abstract class ItemModelResolverMixin {
 
 		for (int i = firstNewLayer; i < endLayer && i < layers.length; i++) {
 			if ((Object) layers[i] instanceof LayerRenderStateAccessor layerAccess) {
-				// Shrink around the centre of the icon.
-				layerAccess.armorbrackets$getLocalTransform()
-						.translation(0.5F, 0.5F, 0.5F + ARMORBRACKETS_Z_NUDGE)
-						.scale(ARMORBRACKETS_SCALE)
-						.translate(-0.5F, -0.5F, -0.5F);
+				// 1.21.11 has no per-layer matrix, so fold the shrink into the layer's display transform.
+				// The model is centred right after this transform, so scaling it shrinks the armor
+				// around the middle of the icon.
+				ItemTransform transform = layerAccess.armorbrackets$getTransform();
+
+				if (transform == null) {
+					transform = ItemTransform.NO_TRANSFORM;
+				}
+
+				layers[i].setTransform(new ItemTransform(
+						new Vector3f(transform.rotation()),
+						new Vector3f(transform.translation()).add(0.0F, 0.0F, ARMORBRACKETS_Z_NUDGE),
+						new Vector3f(transform.scale()).mul(ARMORBRACKETS_SCALE)));
 			}
 		}
 	}
