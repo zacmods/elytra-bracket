@@ -5,7 +5,7 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 
 import net.minecraftforge.eventbus.api.bus.BusGroup;
@@ -38,10 +38,10 @@ public final class ModComponents {
 					.persistent(ExtraCodecs.NON_NEGATIVE_INT)
 					.networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
-	public static final RegistryObject<DataComponentType<Identifier>> BEACON_EFFECT =
-			COMPONENTS.register("beacon_effect", () -> DataComponentType.<Identifier>builder()
-					.persistent(Identifier.CODEC)
-					.networkSynchronized(Identifier.STREAM_CODEC).build());
+	public static final RegistryObject<DataComponentType<ResourceLocation>> BEACON_EFFECT =
+			COMPONENTS.register("beacon_effect", () -> DataComponentType.<ResourceLocation>builder()
+					.persistent(ResourceLocation.CODEC)
+					.networkSynchronized(ResourceLocation.STREAM_CODEC).build());
 
 	public static final RegistryObject<DataComponentType<Integer>> BEACON_LEVEL =
 			COMPONENTS.register("beacon_level", () -> DataComponentType.<Integer>builder()

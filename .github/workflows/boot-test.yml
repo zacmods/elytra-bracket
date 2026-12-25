@@ -23,7 +23,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mc: '1.21.11', forge: '61.2.6' }
+          - { mc: '1.21.10', forge: '60.1.18' }
+          - { mc: '1.21.9', forge: '59.0.5' }
     name: server (Minecraft ${{ matrix.mc }}, Forge ${{ matrix.forge }})
     steps:
       - uses: actions/checkout@v4
@@ -69,7 +70,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mc: '1.21.11', forge: '61.2.6' }
+          - { mc: '1.21.10', forge: '60.1.18' }
+          - { mc: '1.21.9', forge: '59.0.5' }
     name: client (Minecraft ${{ matrix.mc }}, Forge ${{ matrix.forge }})
     steps:
       - uses: actions/checkout@v4

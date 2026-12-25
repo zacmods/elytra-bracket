@@ -6,7 +6,7 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
@@ -50,8 +50,8 @@ public class ArmorBrackets {
 	public static final String MOD_ID = "armorbrackets";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	public static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	public static ResourceLocation id(String path) {
+		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
 	}
 
 	public ArmorBrackets(FMLJavaModLoadingContext context) {
@@ -91,7 +91,7 @@ public class ArmorBrackets {
 		stacks.add(pants);
 
 		for (int level = 1; level <= 2; level++) {
-			for (Identifier effect : BeaconHeadHandler.EFFECTS) {
+			for (ResourceLocation effect : BeaconHeadHandler.EFFECTS) {
 				stacks.add(BeaconHeadHandler.create(effect, level));
 			}
 		}

@@ -1,7 +1,6 @@
 package com.zacmods.armorbrackets.recipe;
 
 import com.mojang.serialization.MapCodec;
-import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.HolderSet;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -43,7 +42,7 @@ public class LevelOneBeaconHeadIngredient extends AbstractIngredient {
 	}
 
 	@Override
-	public boolean test(@Nullable ItemStack stack) {
+	public boolean test(ItemStack stack) {
 		return stack != null && stack.is(ModItems.BEACON_HEAD.get()) && BeaconHeadHandler.getLevel(stack) == 1;
 	}
 
