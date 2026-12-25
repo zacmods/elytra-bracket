@@ -1,10 +1,9 @@
 package com.zacmods.armorbrackets.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Redirect;
 
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,13 +24,16 @@ import com.zacmods.armorbrackets.BracketLogic;
  */
 @Mixin(EnchantmentHelper.class)
 public abstract class EnchantmentHelperMixin {
-	/** "While worn" enchantment effects. */
-	@WrapOperation(
+	/**
+	 * "While worn" enchantment effects. A plain {@code @Redirect} rather than MixinExtras'
+	 * {@code @WrapOperation}, because Forge only bundles MixinExtras from Forge 60 (1.21.10) on.
+	 */
+	@Redirect(
 			method = "runIterationOnEquipment",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getItemBySlot(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;")
 	)
-	private static ItemStack armorbrackets$useFittedArmor(LivingEntity entity, EquipmentSlot slot, Operation<ItemStack> original) {
-		ItemStack stack = original.call(entity, slot);
+	private static ItemStack armorbrackets$useFittedArmor(LivingEntity entity, EquipmentSlot slot) {
+		ItemStack stack = entity.getItemBySlot(slot);
 		return BracketLogic.hasArmor(stack) ? BracketLogic.getArmor(stack) : stack;
 	}
 
