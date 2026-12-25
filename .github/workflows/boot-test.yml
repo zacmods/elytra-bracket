@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        neo: ['21.10.64', '21.9.16-beta']
+        neo: ['21.8.57', '21.7.25-beta', '21.6.20-beta']
     name: server (NeoForge ${{ matrix.neo }})
     steps:
       - uses: actions/checkout@v4
@@ -60,7 +60,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        neo: ['21.10.64', '21.9.16-beta']
+        neo: ['21.8.57', '21.7.25-beta', '21.6.20-beta']
     name: client (NeoForge ${{ matrix.neo }})
     steps:
       - uses: actions/checkout@v4
