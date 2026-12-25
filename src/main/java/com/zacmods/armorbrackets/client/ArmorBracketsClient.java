@@ -58,7 +58,7 @@ public final class ArmorBracketsClient {
 	 */
 	private static void addHudLayers(AddGuiOverlayLayersEvent event) {
 		event.getLayeredDraw().addAbove(ForgeLayeredDraw.PRE_SLEEP_STACK, ArmorBrackets.id("life_counter"),
-				ForgeLayeredDraw.HOTBAR_AND_DECOS, ArmorBracketsClient::renderLifeCounter);
+				ForgeLayeredDraw.HOTBAR, ArmorBracketsClient::renderLifeCounter);
 	}
 
 	/**
