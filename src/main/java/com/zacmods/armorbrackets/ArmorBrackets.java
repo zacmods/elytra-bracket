@@ -25,11 +25,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -54,25 +56,21 @@ public class ArmorBrackets {
 		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	public ArmorBrackets(FMLJavaModLoadingContext context) {
-		BusGroup modBus = context.getModBusGroup();
+	public ArmorBrackets() {
+		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
 		ModComponents.register(modBus);
 		ModItems.register(modBus);
 		ModIngredients.register(modBus);
-		BuildCreativeModeTabContentsEvent.BUS.addListener(ArmorBrackets::addToCreativeMenu);
+		modBus.addListener(ArmorBrackets::addToCreativeMenu);
 
 		OneUpHandler.register();
 		BeaconHeadHandler.register();
-		PlayerInteractEvent.RightClickItem.BUS.addListener(ArmorBrackets::onRightClickInHand);
+		MinecraftForge.EVENT_BUS.addListener(ArmorBrackets::onRightClickInHand);
 		// Runs after every other listener, and only if nothing cancelled the damage.
-		LivingDamageEvent.BUS.addListener((LivingDamageEvent event, boolean cancelled) -> {
-			if (!cancelled) {
-				onDamaged(event);
-			}
-		});
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDamageEvent.class, ArmorBrackets::onDamaged);
 
 		if (FMLEnvironment.dist == Dist.CLIENT) {
-			ArmorBracketsClient.init();
+			ArmorBracketsClient.init(modBus);
 		}
 
 		LOGGER.info("Armor Brackets loaded");
@@ -172,16 +170,16 @@ public class ArmorBrackets {
 	 * Undying while wearing 1-Up Pants adds a life. Sneak + right-click keeps the vanilla
 	 * behaviour of swapping the whole armor slot.
 	 */
-	/** @return true to cancel the event, so the held item's own right-click does not run as well */
-	private static boolean onRightClickInHand(PlayerInteractEvent.RightClickItem event) {
+	/** Cancels the event when handled, so the held item's own right-click does not run as well. */
+	private static void onRightClickInHand(PlayerInteractEvent.RightClickItem event) {
 		InteractionResult result = handleRightClickInHand(event.getEntity(), event.getLevel(), event.getHand());
 
 		if (result == InteractionResult.PASS) {
-			return false;
+			return;
 		}
 
 		event.setCancellationResult(result);
-		return true;
+		event.setCanceled(true);
 	}
 
 	private static InteractionResult handleRightClickInHand(Player player, Level level, InteractionHand hand) {

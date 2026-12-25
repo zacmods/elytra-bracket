@@ -11,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
 /**
@@ -29,7 +30,7 @@ public final class OneUpHandler {
 	}
 
 	public static void register() {
-		LivingDeathEvent.BUS.addListener(OneUpHandler::onDeath);
+		MinecraftForge.EVENT_BUS.addListener(OneUpHandler::onDeath);
 	}
 
 	/**
@@ -37,8 +38,10 @@ public final class OneUpHandler {
 	 * vanilla death sound has already played by the time this event fires.
 	 */
 	/** @return true to cancel the death */
-	private static boolean onDeath(LivingDeathEvent event) {
-		return useStoredLife(event.getEntity(), event.getSource());
+	private static void onDeath(LivingDeathEvent event) {
+		if (useStoredLife(event.getEntity(), event.getSource())) {
+			event.setCanceled(true);
+		}
 	}
 
 	/**

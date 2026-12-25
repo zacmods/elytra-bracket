@@ -8,7 +8,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -19,6 +19,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
 import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
@@ -45,9 +47,9 @@ public final class ArmorBracketsClient {
 	private ArmorBracketsClient() {
 	}
 
-	public static void init() {
-		AddGuiOverlayLayersEvent.BUS.addListener(ArmorBracketsClient::addHudLayers);
-		ItemTooltipEvent.BUS.addListener(ArmorBracketsClient::onTooltip);
+	public static void init(IEventBus modBus) {
+		modBus.addListener(ArmorBracketsClient::addHudLayers);
+		MinecraftForge.EVENT_BUS.addListener(ArmorBracketsClient::onTooltip);
 	}
 
 	/**
@@ -87,7 +89,7 @@ public final class ArmorBracketsClient {
 
 		int iconX = graphics.guiWidth() / 2 - HEARTS_LEFT_OFFSET - ICON_SIZE - GAP;
 		int y = graphics.guiHeight() - HEARTS_BOTTOM_OFFSET;
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LIFE_ICON, iconX, y, ICON_SIZE, ICON_SIZE);
+		graphics.blitSprite(RenderType::guiTextured, LIFE_ICON, iconX, y, ICON_SIZE, ICON_SIZE);
 
 		Font font = minecraft.font;
 		String count = "x" + lives;

@@ -1,7 +1,10 @@
 {
 	"pack": {
 		"description": "Armor Brackets resources",
-		"min_format": 101,
-		"max_format": 101
+		"pack_format": 71,
+		"supported_formats": [
+			71,
+			71
+		]
 	}
 }

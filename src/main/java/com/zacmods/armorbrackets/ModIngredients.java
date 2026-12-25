@@ -1,7 +1,7 @@
 package com.zacmods.armorbrackets;
 
 import net.minecraftforge.common.crafting.ingredients.IIngredientSerializer;
-import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -19,7 +19,7 @@ public final class ModIngredients {
 	private ModIngredients() {
 	}
 
-	public static void register(BusGroup modBus) {
+	public static void register(IEventBus modBus) {
 		INGREDIENTS.register(modBus);
 	}
 }

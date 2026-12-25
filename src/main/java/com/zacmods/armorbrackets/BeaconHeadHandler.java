@@ -13,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
 
@@ -41,8 +42,8 @@ public final class BeaconHeadHandler {
 	}
 
 	public static void register() {
-		TickEvent.ServerTickEvent.Post.BUS.addListener(BeaconHeadHandler::onServerTick);
-		LivingEquipmentChangeEvent.BUS.addListener(BeaconHeadHandler::onEquipmentChange);
+		MinecraftForge.EVENT_BUS.addListener(BeaconHeadHandler::onServerTick);
+		MinecraftForge.EVENT_BUS.addListener(BeaconHeadHandler::onEquipmentChange);
 	}
 
 	private static void onServerTick(TickEvent.ServerTickEvent.Post event) {

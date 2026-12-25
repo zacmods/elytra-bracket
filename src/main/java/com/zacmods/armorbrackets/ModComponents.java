@@ -8,7 +8,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 
-import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
@@ -51,7 +51,7 @@ public final class ModComponents {
 	private ModComponents() {
 	}
 
-	public static void register(BusGroup modBus) {
+	public static void register(IEventBus modBus) {
 		COMPONENTS.register(modBus);
 	}
 }

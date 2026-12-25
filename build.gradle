@@ -20,7 +20,6 @@ minecraft {
 	runs {
 		configureEach {
 			workingDir = layout.projectDirectory.dir('run')
-			systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
 			mixinConfigs.each { args "--mixin.config=${it}" }
 		}
 
@@ -41,7 +40,6 @@ repositories {
 
 dependencies {
 	implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
-	annotationProcessor "net.minecraftforge:eventbus-validator:${eventbus_version}"
 }
 
 // Fills in the version numbers in META-INF/mods.toml.
