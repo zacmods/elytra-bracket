@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.block.model.ItemTransform;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState.LayerRenderState;
-import net.minecraft.world.entity.ItemOwner;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -33,7 +33,7 @@ public abstract class ItemModelResolverMixin {
 
 	@Inject(method = "appendItemLayers", at = @At("TAIL"))
 	private void armorbrackets$drawArmorInFrame(ItemStackRenderState output, ItemStack item, ItemDisplayContext displayContext,
-			Level level, ItemOwner owner, int seed, CallbackInfo ci) {
+			Level level, LivingEntity owner, int seed, CallbackInfo ci) {
 		if (!BracketLogic.hasArmor(item) || !((Object) output instanceof ItemStackRenderStateAccessor outputAccess)) {
 			return;
 		}
