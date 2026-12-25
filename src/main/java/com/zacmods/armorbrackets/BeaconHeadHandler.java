@@ -4,7 +4,7 @@ import java.util.List;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -12,7 +12,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
-import org.jspecify.annotations.Nullable;
 
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
@@ -24,13 +23,13 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  */
 public final class BeaconHeadHandler {
 	/** The six beacon powers, in the order they appear in the creative menu. */
-	public static final List<Identifier> EFFECTS = List.of(
-			Identifier.withDefaultNamespace("speed"),
-			Identifier.withDefaultNamespace("haste"),
-			Identifier.withDefaultNamespace("resistance"),
-			Identifier.withDefaultNamespace("jump_boost"),
-			Identifier.withDefaultNamespace("strength"),
-			Identifier.withDefaultNamespace("regeneration"));
+	public static final List<ResourceLocation> EFFECTS = List.of(
+			ResourceLocation.withDefaultNamespace("speed"),
+			ResourceLocation.withDefaultNamespace("haste"),
+			ResourceLocation.withDefaultNamespace("resistance"),
+			ResourceLocation.withDefaultNamespace("jump_boost"),
+			ResourceLocation.withDefaultNamespace("strength"),
+			ResourceLocation.withDefaultNamespace("regeneration"));
 
 	/** How long each refresh of the effect lasts, in ticks (15 seconds). */
 	private static final int EFFECT_DURATION = 300;
@@ -115,15 +114,15 @@ public final class BeaconHeadHandler {
 		}
 	}
 
-	public static ItemStack create(Identifier effect, int level) {
+	public static ItemStack create(ResourceLocation effect, int level) {
 		ItemStack stack = new ItemStack(ModItems.BEACON_HEAD.get());
 		stack.set(ModComponents.BEACON_EFFECT.get(), effect);
 		stack.set(ModComponents.BEACON_LEVEL.get(), level);
 		return stack;
 	}
 
-	public static @Nullable Holder<MobEffect> getEffect(ItemStack stack) {
-		Identifier id = stack.get(ModComponents.BEACON_EFFECT.get());
+	public static Holder<MobEffect> getEffect(ItemStack stack) {
+		ResourceLocation id = stack.get(ModComponents.BEACON_EFFECT.get());
 
 		if (id == null) {
 			return null;

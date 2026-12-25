@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -37,7 +37,7 @@ import com.zacmods.armorbrackets.ModItems;
  */
 @Mod(value = ArmorBrackets.MOD_ID, dist = Dist.CLIENT)
 public class ArmorBracketsClient {
-	private static final Identifier LIFE_ICON = ArmorBrackets.id("hud/life_counter");
+	private static final ResourceLocation LIFE_ICON = ArmorBrackets.id("hud/life_counter");
 	/** Same size as a heart. */
 	private static final int ICON_SIZE = 9;
 	/** Hearts start 91 px left of the screen's centre; the icon sits one heart-width plus a gap before them. */
