@@ -3,7 +3,5 @@
 	"category": "equipment",
 	"input": "minecraft:elytra",
 	"material": "minecraft:chain",
-	"result": {
-		"id": "armorbrackets:elytra_bracket"
-	}
+	"result": "armorbrackets:elytra_bracket"
 }
