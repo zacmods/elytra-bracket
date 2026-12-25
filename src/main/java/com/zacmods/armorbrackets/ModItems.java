@@ -25,8 +25,9 @@ public final class ModItems {
 
 	/** An elytra built as a frame that holds a chestplate. Same stats as a vanilla elytra. */
 	public static final DeferredItem<BracketItem> ELYTRA_BRACKET = ITEMS.registerItem("elytra_bracket",
-			properties -> new BracketItem(properties, EquipmentSlot.CHEST),
-			properties -> properties
+			// The properties are set inside the factory, which NeoForge calls during registration,
+			// so this works on every NeoForge from 1.21.4 on (the UnaryOperator overload is 1.21.11+).
+			properties -> new BracketItem(properties
 					.durability(432)
 					.rarity(Rarity.EPIC)
 					.component(DataComponents.GLIDER, Unit.INSTANCE)
@@ -35,24 +36,29 @@ public final class ModItems {
 							.setAsset(EquipmentAssets.ELYTRA)
 							.setDamageOnHurt(false)
 							.build())
-					.repairable(Items.PHANTOM_MEMBRANE));
+					.repairable(Items.PHANTOM_MEMBRANE),
+					EquipmentSlot.CHEST));
 
 	/** Holds leggings and any number of Totems of Undying (up to 64), one life each. */
 	public static final DeferredItem<BracketItem> ONE_UP_PANTS = ITEMS.registerItem("one_up_pants",
-			properties -> new BracketItem(properties, EquipmentSlot.LEGS),
-			properties -> properties
+			// The properties are set inside the factory, which NeoForge calls during registration,
+			// so this works on every NeoForge from 1.21.4 on (the UnaryOperator overload is 1.21.11+).
+			properties -> new BracketItem(properties
 					.stacksTo(1)
 					.rarity(Rarity.RARE)
-					.component(DataComponents.EQUIPPABLE, frame(EquipmentSlot.LEGS, SoundEvents.ARMOR_EQUIP_GOLD)));
+					.component(DataComponents.EQUIPPABLE, frame(EquipmentSlot.LEGS, SoundEvents.ARMOR_EQUIP_GOLD)),
+					EquipmentSlot.LEGS));
 
 	/** Holds a helmet and gives one beacon effect while worn. */
 	public static final DeferredItem<BeaconHeadItem> BEACON_HEAD = ITEMS.registerItem("beacon_head",
-			properties -> new BeaconHeadItem(properties, EquipmentSlot.HEAD),
-			properties -> properties
+			// The properties are set inside the factory, which NeoForge calls during registration,
+			// so this works on every NeoForge from 1.21.4 on (the UnaryOperator overload is 1.21.11+).
+			properties -> new BeaconHeadItem(properties
 					.stacksTo(1)
 					.rarity(Rarity.RARE)
 					.component(ModComponents.BEACON_LEVEL.get(), 1)
-					.component(DataComponents.EQUIPPABLE, frame(EquipmentSlot.HEAD, SoundEvents.ARMOR_EQUIP_IRON)));
+					.component(DataComponents.EQUIPPABLE, frame(EquipmentSlot.HEAD, SoundEvents.ARMOR_EQUIP_IRON)),
+					EquipmentSlot.HEAD));
 
 	private ModItems() {
 	}
