@@ -6,7 +6,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
@@ -53,7 +53,7 @@ public class ArmorBracketsClient {
 
 	private static void registerGuiLayers(RegisterGuiLayersEvent event) {
 		event.registerAbove(VanillaGuiLayers.PLAYER_HEALTH, ArmorBrackets.id("life_counter"),
-				ArmorBracketsClient::extractLifeCounter);
+				ArmorBracketsClient::renderLifeCounter);
 	}
 
 	private static void onTooltip(ItemTooltipEvent event) {
@@ -61,7 +61,7 @@ public class ArmorBracketsClient {
 	}
 
 	/** A small totem and "x3" just left of the hearts, one per stored life. */
-	private static void extractLifeCounter(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	private static void renderLifeCounter(GuiGraphics graphics, DeltaTracker deltaTracker) {
 		Minecraft minecraft = Minecraft.getInstance();
 		Player player = minecraft.player;
 
@@ -83,7 +83,7 @@ public class ArmorBracketsClient {
 
 		Font font = minecraft.font;
 		String count = "x" + lives;
-		graphics.text(font, count, iconX - 1 - font.width(count), y + 1, 0xFFFFE680, true);
+		graphics.drawString(font, count, iconX - 1 - font.width(count), y + 1, 0xFFFFE680, true);
 	}
 
 	private static void addTooltip(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context,

@@ -21,14 +21,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        neo: ['26.1.2.130', '26.1.0.19-beta']
+        neo: ['21.11.48']
     name: server (NeoForge ${{ matrix.neo }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: |
+            21
+            25
       - uses: gradle/actions/setup-gradle@v4
       - name: Boot a dedicated server
         run: |
@@ -58,14 +60,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        neo: ['26.1.2.130', '26.1.0.19-beta']
+        neo: ['21.11.48']
     name: client (NeoForge ${{ matrix.neo }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: |
+            21
+            25
       - uses: gradle/actions/setup-gradle@v4
       - name: Install a virtual display
         run: |
