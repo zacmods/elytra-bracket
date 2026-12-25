@@ -47,7 +47,7 @@ public final class BeaconHeadHandler {
 	}
 
 	private static void onServerTick(TickEvent.ServerTickEvent.Post event) {
-		MinecraftServer server = event.server();
+		MinecraftServer server = event.getServer();
 
 		if (server.getTickCount() % 20 != 0) {
 			return;
