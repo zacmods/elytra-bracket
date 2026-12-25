@@ -59,7 +59,7 @@ public class ArmorBrackets {
 		ModComponents.register(modBus);
 		ModItems.register(modBus);
 		ModIngredients.register(modBus);
-		BuildCreativeModeTabContentsEvent.BUS.addListener(ArmorBrackets::addToCreativeMenu);
+		BuildCreativeModeTabContentsEvent.getBus(modBus).addListener(ArmorBrackets::addToCreativeMenu);
 
 		OneUpHandler.register();
 		BeaconHeadHandler.register();
@@ -72,7 +72,7 @@ public class ArmorBrackets {
 		});
 
 		if (FMLEnvironment.dist == Dist.CLIENT) {
-			ArmorBracketsClient.init();
+			ArmorBracketsClient.init(modBus);
 		}
 
 		LOGGER.info("Armor Brackets loaded");

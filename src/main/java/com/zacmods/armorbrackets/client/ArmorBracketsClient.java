@@ -20,6 +20,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
@@ -45,8 +46,8 @@ public final class ArmorBracketsClient {
 	private ArmorBracketsClient() {
 	}
 
-	public static void init() {
-		AddGuiOverlayLayersEvent.BUS.addListener(ArmorBracketsClient::addHudLayers);
+	public static void init(BusGroup modBus) {
+		AddGuiOverlayLayersEvent.getBus(modBus).addListener(ArmorBracketsClient::addHudLayers);
 		ItemTooltipEvent.BUS.addListener(ArmorBracketsClient::onTooltip);
 	}
 
