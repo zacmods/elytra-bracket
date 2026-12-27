@@ -69,7 +69,7 @@ GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot te
 - Required client mixin: `HumanoidArmorLayer#renderArmorPiece` draws the fitted armor.
 - Inventory right-clicks use the vanilla `Item#overrideOtherStackedOnMe` hook (the one bundles use), because Fabric API for 26.1 has no `ItemClickBehaviorCallback`.
 - Optional mixins (the game still starts if a future update breaks them):
-  - `EnchantmentHelper`, which applies the fitted armor's enchantments.
+  - `EnchantmentHelper`, which applies the fitted armor's enchantments, including to other mods that ask for an enchantment's level.
   - `ExperienceOrb`, which handles Mending for the fitted armor.
   - `ItemModelResolver`, which draws the armor in the icon.
 
