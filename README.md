@@ -89,7 +89,7 @@ GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot te
 - The Beacon Head level II recipe uses NeoForge's `neoforge:components` ingredient, so it only accepts level I heads.
 - Required client mixin: `HumanoidArmorLayer#renderArmorPiece` draws the fitted armor.
 - Optional mixins (the game still starts if a future update breaks them):
-  - `EnchantmentHelper`, which applies the fitted armor's enchantments.
+  - `EnchantmentHelper`, which applies the fitted armor's enchantments, including to other mods that ask for an enchantment's level.
   - `ExperienceOrb`, which handles Mending for the fitted armor.
   - `LivingEntity#checkTotemDeathProtection`, which lets 1-Up Pants save you at the same moment a held totem would. Without it, `LivingDeathEvent` still saves you, but the death sound plays first.
   - `ItemModelResolver`, which draws the armor in the icon.

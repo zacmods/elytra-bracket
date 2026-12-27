@@ -1,14 +1,18 @@
 package com.zacmods.armorbrackets.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
 import com.zacmods.armorbrackets.BracketLogic;
@@ -18,7 +22,7 @@ import com.zacmods.armorbrackets.BracketLogic;
  * (Protection, Thorns, Respiration, Swift Sneak and so on).
  *
  * <p>A bracket can only carry durability enchantments and curses itself, none of which are
- * handled by these two methods, so swapping in the armor here loses nothing.
+ * handled by these methods, so swapping in the armor here loses nothing.
  *
  * <p>Optional mixin: if a future Minecraft update renames these methods, the game still starts
  * and only these enchantment effects stop applying.
@@ -39,5 +43,17 @@ public abstract class EnchantmentHelperMixin {
 	@ModifyVariable(method = "forEachModifier", at = @At("HEAD"), argsOnly = true)
 	private static ItemStack armorbrackets$fittedArmorAttributes(ItemStack stack) {
 		return BracketLogic.hasArmor(stack) ? BracketLogic.getArmor(stack) : stack;
+	}
+
+	/**
+	 * Other mods' enchantments that ask for a level, such as Chocolate Box's Night Vision, Lumen, Frog
+	 * Legs and Boom Shield: a bracket answers with the level on the armor inside it (or its own, if higher).
+	 */
+	@ModifyReturnValue(method = "getItemEnchantmentLevel", at = @At("RETURN"))
+	private static int armorbrackets$fittedArmorLevel(int level, Holder<Enchantment> enchantment, ItemInstance item) {
+		if (item instanceof ItemStack stack && BracketLogic.hasArmor(stack)) {
+			return Math.max(level, EnchantmentHelper.getItemEnchantmentLevel(enchantment, BracketLogic.getArmor(stack)));
+		}
+		return level;
 	}
 }
