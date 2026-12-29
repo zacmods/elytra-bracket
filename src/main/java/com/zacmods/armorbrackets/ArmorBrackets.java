@@ -43,6 +43,7 @@ import com.zacmods.armorbrackets.item.BracketItem;
  *     <li>Elytra Bracket (chest): an elytra that holds a chestplate.</li>
  *     <li>1-Up Pants (legs): hold leggings and Totems of Undying, one extra life each.</li>
  *     <li>Beacon Head (head): holds a helmet and gives one beacon effect.</li>
+ *     <li>Snowshoes (feet): hold boots and walk on powder snow without freezing.</li>
  * </ul>
  */
 @Mod(ArmorBrackets.MOD_ID)
@@ -95,6 +96,8 @@ public class ArmorBrackets {
 				stacks.add(BeaconHeadHandler.create(effect, level));
 			}
 		}
+
+		stacks.add(new ItemStack(ModItems.SNOWSHOES.get()));
 
 		// Right after the vanilla Elytra, in this order.
 		ItemStack previous = new ItemStack(Items.ELYTRA);
