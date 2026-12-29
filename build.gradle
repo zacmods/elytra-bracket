@@ -14,7 +14,7 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 // The mixin configs. Forge finds them through the jar's manifest; dev runs get them as arguments.
-def mixinConfigs = ['armorbrackets.mixins.json', 'armorbrackets.client.mixins.json', 'armorbrackets.client_icon.mixins.json']
+def mixinConfigs = ['armorbrackets.mixins.json', 'armorbrackets.snowshoes.mixins.json', 'armorbrackets.client.mixins.json', 'armorbrackets.client_icon.mixins.json']
 
 minecraft {
 	runs {
