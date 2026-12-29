@@ -2,6 +2,7 @@ package com.zacmods.armorbrackets;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -107,6 +108,20 @@ public final class BracketLogic {
 	/** Whether this entity is wearing Snowshoes, which let it walk on powder snow. */
 	public static boolean wearsSnowshoes(Entity entity) {
 		return entity instanceof LivingEntity living && living.getItemBySlot(EquipmentSlot.FEET).is(ModItems.SNOWSHOES.get());
+	}
+
+	/** Whether any worn bracket holds armor that keeps Piglins calm (gold, in vanilla). */
+	public static boolean hasPiglinSafeArmorInBracket(LivingEntity entity) {
+		for (EquipmentSlot slot : BRACKET_SLOTS) {
+			ItemStack worn = entity.getItemBySlot(slot);
+			StoredArmor stored = isBracket(worn) ? worn.get(ModComponents.STORED_ARMOR.get()) : null;
+
+			if (stored != null && stored.item().is(ItemTags.PIGLIN_SAFE_ARMOR)) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	public static boolean isTotem(ItemStack stack) {
