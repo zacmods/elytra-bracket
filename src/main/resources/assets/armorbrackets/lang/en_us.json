@@ -2,18 +2,22 @@
 	"item.armorbrackets.elytra_bracket": "Elytra Bracket",
 	"item.armorbrackets.one_up_pants": "1-Up Pants",
 	"item.armorbrackets.beacon_head": "Beacon Head",
+	"item.armorbrackets.snowshoes": "Snowshoes",
 	"tooltip.armorbrackets.lives": "Extra lives: %s",
 	"tooltip.armorbrackets.holding": "Holding: %s",
 	"tooltip.armorbrackets.armor_durability": "  Durability: %s / %s",
 	"tooltip.armorbrackets.empty.chestplate": "No chestplate fitted",
 	"tooltip.armorbrackets.empty.leggings": "No leggings fitted",
 	"tooltip.armorbrackets.empty.helmet": "No helmet fitted",
+	"tooltip.armorbrackets.empty.boots": "No boots fitted",
 	"tooltip.armorbrackets.how_to_fit.chestplate": "Right-click a chestplate onto it to fit it",
 	"tooltip.armorbrackets.how_to_fit.leggings": "Right-click leggings onto it to fit them",
 	"tooltip.armorbrackets.how_to_fit.helmet": "Right-click a helmet onto it to fit it",
+	"tooltip.armorbrackets.how_to_fit.boots": "Right-click boots onto it to fit them",
 	"tooltip.armorbrackets.how_to_add_totem": "Right-click a Totem of Undying onto it to add a life",
 	"tooltip.armorbrackets.how_to_remove": "Right-click it with an empty cursor to take the armor out",
 	"tooltip.armorbrackets.how_to_remove_totem": "Right-click it with an empty cursor to take a totem out",
 	"tooltip.armorbrackets.beacon_head.unattuned": "Not attuned to any power",
-	"tooltip.armorbrackets.beacon_head.upgrade": "Add a Nether Star at a Smithing Table for level II"
+	"tooltip.armorbrackets.beacon_head.upgrade": "Add a Nether Star at a Smithing Table for level II",
+	"tooltip.armorbrackets.snowshoes.power": "Walk on powder snow without freezing"
 }
