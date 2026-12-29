@@ -9,6 +9,7 @@ A bracket is a frame that goes in a normal armor slot, holds your normal armor p
 | **Elytra Bracket** | Chest | a chestplate | Elytra wings and gliding |
 | **1-Up Pants** | Legs | leggings + up to 64 Totems of Undying | one extra life per totem, with a counter beside your hearts |
 | **Beacon Head** | Head | a helmet | one beacon effect wherever you go |
+| **Snowshoes** | Feet | boots | walking on powder snow, and no freezing |
 
 ## Recipes
 
@@ -32,6 +33,11 @@ A bracket is a frame that goes in a normal armor slot, holds your normal armor p
   | Diamond | Strength |
   | Netherite | Resistance |
   | Amethyst | Regeneration |
+- **Snowshoes:** iron chains in a boots shape with a piece of Leather in the top middle:
+  ```
+  C L C
+  C   C
+  ```
 - **Change a Beacon Head's power:** use a Smithing Table. Put the Beacon Head in the middle slot and a different block on the right. Any helmet inside stays in place.
 - **Level II:** use a Smithing Table. Put the Beacon Head in the middle slot and a Nether Star on the right.
 
@@ -51,6 +57,7 @@ A bracket is a frame that goes in a normal armor slot, holds your normal armor p
 - Trims, leather dye and enchantment glint all show on the player.
 - Each inventory icon shows the real armor piece inside its frame.
 - **1-Up Pants** save you from death the same way a Totem of Undying does. A totem in your hand is used first. While the pants hold lives, a small totem with a count (for example **x3**) appears just left of your hearts.
+- **Snowshoes** let you walk on powder snow and keep you from freezing, as leather boots do, whatever boots are inside. Sneak to sink into powder snow, as usual.
 - **Beacon Head** refreshes its effect every second while you wear it, and the effect goes away as soon as you take it off. It never replaces a stronger or longer effect, such as one from a real beacon or a potion.
 - If a dropped bracket burns or gets blown up, the armor and totems inside drop out instead of being lost.
 
@@ -69,6 +76,7 @@ GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot te
 - Data components: `armorbrackets:stored_armor`, `armorbrackets:totems`, `armorbrackets:beacon_effect`, `armorbrackets:beacon_level`.
 - Required client mixin: `HumanoidArmorLayer#renderArmorPiece` draws the fitted armor.
 - Inventory right-clicks use the vanilla `Item#overrideOtherStackedOnMe` hook (the one bundles use), because Fabric API for 1.21.8 has no `ItemClickBehaviorCallback`.
+- Required mixin: `PowderSnowBlock#canEntityWalkOnPowderSnow` lets Snowshoes stand on powder snow. Freeze immunity comes from the `minecraft:freeze_immune_wearables` item tag.
 - Optional mixins (the game still starts if a future update breaks them):
   - `EnchantmentHelper`, which applies the fitted armor's enchantments, including to other mods that ask for an enchantment's level.
   - `ExperienceOrb`, which handles Mending for the fitted armor.

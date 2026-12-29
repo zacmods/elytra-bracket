@@ -2,7 +2,9 @@ package com.zacmods.armorbrackets;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -14,8 +16,8 @@ import com.zacmods.armorbrackets.item.BracketItem;
 
 /** Small helpers for reading and changing what a bracket holds. */
 public final class BracketLogic {
-	/** The three worn slots a bracket can be in. */
-	public static final EquipmentSlot[] BRACKET_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS};
+	/** The four worn slots a bracket can be in. */
+	public static final EquipmentSlot[] BRACKET_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
 	/** Most Totems of Undying a pair of 1-Up Pants can hold. */
 	public static final int MAX_TOTEMS = 64;
@@ -99,6 +101,11 @@ public final class BracketLogic {
 		} else {
 			stack.set(ModComponents.TOTEMS, Math.min(totems, MAX_TOTEMS));
 		}
+	}
+
+	/** Whether this entity is wearing Snowshoes, which let it walk on powder snow. */
+	public static boolean wearsSnowshoes(Entity entity) {
+		return entity instanceof LivingEntity living && living.getItemBySlot(EquipmentSlot.FEET).is(ModItems.SNOWSHOES);
 	}
 
 	public static boolean isTotem(ItemStack stack) {
