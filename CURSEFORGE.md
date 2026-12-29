@@ -83,6 +83,7 @@ All recipes show up in the recipe book once you pick up an Elytra, a Totem of Un
 - Enchantments: Protection, Thorns, Respiration, Swift Sneak and the rest
 - Wear and tear: the armor inside wears down when you take hits
 - Mending: XP left over after your other Mending gear is repaired goes to the armor inside. Mending on the Elytra Bracket repairs the wings and the chestplate as if they were one item.
+- Gold keeps Piglins calm: gold boots inside your Snowshoes count the same as gold boots worn on their own
 - Trims, dye and enchantment glint, both on your character and in the item icon, which shows the real armor piece inside its frame
 
 If a dropped bracket burns or gets blown up, the armor and totems inside drop out instead of being lost.
@@ -90,7 +91,6 @@ If a dropped bracket burns or gets blown up, the armor and totems inside drop ou
 ## Good to know
 
 - Take the armor out before you combine two Elytra Brackets in an anvil. Only one bracket's chestplate survives the merge.
-- Piglins don't count a golden piece that is inside a bracket.
 
 ## Requirements
 
