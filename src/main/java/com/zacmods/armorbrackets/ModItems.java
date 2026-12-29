@@ -19,7 +19,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import com.zacmods.armorbrackets.item.BeaconHeadItem;
 import com.zacmods.armorbrackets.item.BracketItem;
 
-/** The three brackets. NeoForge registers them during loading, so use {@code .get()} to reach the item. */
+/** The four brackets. NeoForge registers them during loading, so use {@code .get()} to reach the item. */
 public final class ModItems {
 	private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ArmorBrackets.MOD_ID);
 
@@ -54,12 +54,20 @@ public final class ModItems {
 					.component(ModComponents.BEACON_LEVEL.get(), 1)
 					.component(DataComponents.EQUIPPABLE, frame(EquipmentSlot.HEAD, SoundEvents.ARMOR_EQUIP_IRON)));
 
+	/** Holds boots and lets the wearer walk on powder snow without freezing, like leather boots do. */
+	public static final DeferredItem<BracketItem> SNOWSHOES = ITEMS.registerItem("snowshoes",
+			properties -> new BracketItem(properties, EquipmentSlot.FEET),
+			properties -> properties
+					.stacksTo(1)
+					.rarity(Rarity.UNCOMMON)
+					.component(DataComponents.EQUIPPABLE, frame(EquipmentSlot.FEET, SoundEvents.ARMOR_EQUIP_LEATHER)));
+
 	private ModItems() {
 	}
 
 	/**
-	 * Equippable settings for the leg and head frames. They borrow the elytra's equipment model,
-	 * which has nothing to draw on the head or legs, so the frame itself is invisible on the player
+	 * Equippable settings for the head, leg and feet frames. They borrow the elytra's equipment model,
+	 * which has nothing to draw on the head, legs or feet, so the frame itself is invisible on the player
 	 * and only the fitted armor shows. (It also stops the game from drawing the item icon on the head.)
 	 */
 	private static Equippable frame(EquipmentSlot slot, Holder<SoundEvent> equipSound) {
