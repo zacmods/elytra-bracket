@@ -4,7 +4,8 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"EnchantmentHelperMixin",
-		"ExperienceOrbMixin"
+		"ExperienceOrbMixin",
+		"PiglinAiMixin"
 	],
 	"injectors": {
 		"defaultRequire": 0
