@@ -6,7 +6,8 @@
 	"mixins": [
 		"EnchantmentHelperMixin",
 		"ExperienceOrbMixin",
-		"LivingEntityMixin"
+		"LivingEntityMixin",
+		"PiglinAiMixin"
 	],
 	"injectors": {
 		"defaultRequire": 0
