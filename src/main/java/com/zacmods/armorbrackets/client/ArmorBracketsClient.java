@@ -122,6 +122,10 @@ public final class ArmorBracketsClient {
 			}
 		}
 
+		if (stack.is(ModItems.SNOWSHOES.get())) {
+			extra.add(Component.translatable("tooltip.armorbrackets.snowshoes.power").withStyle(ChatFormatting.BLUE));
+		}
+
 		if (BracketLogic.holdsTotems(stack)) {
 			extra.add(Component.translatable("tooltip.armorbrackets.lives", BracketLogic.getTotems(stack))
 					.withStyle(ChatFormatting.GOLD));
@@ -174,6 +178,10 @@ public final class ArmorBracketsClient {
 
 		if (slot == EquipmentSlot.LEGS) {
 			return "leggings";
+		}
+
+		if (slot == EquipmentSlot.FEET) {
+			return "boots";
 		}
 
 		return "chestplate";
