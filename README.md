@@ -55,6 +55,7 @@ A bracket is a frame that goes in a normal armor slot, holds your normal armor p
 - The armor inside wears down when you take hits. If it breaks, the bracket is left empty.
 - **Mending:** XP repairs your Mending gear as usual first, including the Elytra Bracket. Any XP left over repairs the armor inside a worn bracket, as long as either the bracket or the armor has Mending.
 - Trims, leather dye and enchantment glint all show on the player.
+- Piglins count a golden piece inside a worn bracket, the same as gold worn directly.
 - Each inventory icon shows the real armor piece inside its frame.
 - **1-Up Pants** save you from death the same way a Totem of Undying does. A totem in your hand is used first. While the pants hold lives, a small totem with a count (for example **x3**) appears just left of your hearts.
 - **Snowshoes** let you walk on powder snow and keep you from freezing, as leather boots do, whatever boots are inside. Sneak to sink into powder snow, as usual.
@@ -64,7 +65,6 @@ A bracket is a frame that goes in a normal armor slot, holds your normal armor p
 ## Things to know
 
 - Take the armor out before you combine two Elytra Brackets in an anvil or crafting grid. Only one bracket's chestplate survives the merge.
-- Piglins do not count a golden piece that is inside a bracket.
 
 ## Building and testing
 
@@ -78,6 +78,7 @@ GitHub builds the jar on every push (`.github/workflows/build.yml`). The boot te
 - Optional mixins (the game still starts if a future update breaks them):
   - `EnchantmentHelper`, which applies the fitted armor's enchantments, including to other mods that ask for an enchantment's level.
   - `ExperienceOrb`, which handles Mending for the fitted armor.
+  - `PiglinAi#isWearingSafeArmor`, which lets Piglins count gold inside a bracket.
   - `ItemModelResolver`, which draws the armor in the icon.
 
 MIT License. Copyright (c) 2026 ZacMods.
