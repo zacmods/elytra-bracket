@@ -33,6 +33,7 @@ import net.fabricmc.fabric.api.event.player.UseItemCallback;
  *     <li>Elytra Bracket (chest): an elytra that holds a chestplate.</li>
  *     <li>1-Up Pants (legs): hold leggings and Totems of Undying, one extra life each.</li>
  *     <li>Beacon Head (head): holds a helmet and gives one beacon effect.</li>
+ *     <li>Snowshoes (feet): hold boots and walk on powder snow without freezing.</li>
  * </ul>
  */
 public class ArmorBrackets implements ModInitializer {
@@ -72,6 +73,8 @@ public class ArmorBrackets implements ModInitializer {
 					stacks.add(BeaconHeadHandler.create(effect, level));
 				}
 			}
+
+			stacks.add(new ItemStack(ModItems.SNOWSHOES));
 
 			entries.addAfter(Items.ELYTRA, stacks);
 		});
