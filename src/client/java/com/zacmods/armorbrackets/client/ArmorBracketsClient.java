@@ -97,6 +97,10 @@ public class ArmorBracketsClient implements ClientModInitializer {
 			}
 		}
 
+		if (stack.is(ModItems.SNOWSHOES)) {
+			extra.add(Component.translatable("tooltip.armorbrackets.snowshoes.power").withStyle(ChatFormatting.BLUE));
+		}
+
 		if (BracketLogic.holdsTotems(stack)) {
 			extra.add(Component.translatable("tooltip.armorbrackets.lives", BracketLogic.getTotems(stack))
 					.withStyle(ChatFormatting.GOLD));
@@ -149,6 +153,10 @@ public class ArmorBracketsClient implements ClientModInitializer {
 
 		if (slot == EquipmentSlot.LEGS) {
 			return "leggings";
+		}
+
+		if (slot == EquipmentSlot.FEET) {
+			return "boots";
 		}
 
 		return "chestplate";
