@@ -23,7 +23,7 @@
 
 ## Summary
 
-Wear an elytra, totems or a beacon over your armor, all from your normal armor slots.
+Wear an elytra, totems, a beacon or snowshoes over your armor, all from your normal armor slots.
 
 ## Description (switch the editor to Markdown)
 
@@ -39,6 +39,7 @@ Armor Brackets adds wearable frames that hold your normal armor and add somethin
 | **Elytra Bracket** | Chest | a chestplate | Elytra wings and gliding |
 | **1-Up Pants** | Legs | leggings and up to 64 Totems of Undying | one extra life per totem |
 | **Beacon Head** | Head | a helmet | one beacon effect wherever you go |
+| **Snowshoes** | Feet | boots | walk on powder snow without freezing |
 
 ### Elytra Bracket
 An elytra built as a frame for your chestplate. Your character shows both the wings and the chestplate. It flies, takes firework boosts, wears down and repairs with Phantom Membrane exactly like an elytra.
@@ -48,6 +49,9 @@ Fit your leggings and load up Totems of Undying. Each totem saves you from death
 
 ### Beacon Head
 Fit your helmet and carry one beacon power with you: Speed, Haste, Jump Boost, Strength, Resistance or Regeneration. Add a Nether Star for level II. The effect goes away as soon as you take it off, and it never replaces a stronger effect from a real beacon or a potion.
+
+### Snowshoes
+In vanilla, only leather boots let you walk on powder snow. Snowshoes hold any boots, so you can cross powder snow in your netherite boots and never freeze. Sneak when you want to sink in.
 
 ## Recipes
 
@@ -60,10 +64,11 @@ Fit your helmet and carry one beacon power with you: Speed, Haste, Jump Boost, S
   - Diamond: Strength
   - Netherite: Resistance
   - Amethyst: Regeneration
+- **Snowshoes:** Iron Chains in a boots shape, with a piece of Leather in the top middle.
 - **Change a Beacon Head's power:** at a Smithing Table, put the Beacon Head in the middle and a different block on the right.
 - **Level II:** at a Smithing Table, put the Beacon Head in the middle and a Nether Star on the right.
 
-All recipes show up in the recipe book once you pick up an Elytra, a Totem of Undying or a Beacon.
+All recipes show up in the recipe book once you pick up an Elytra, a Totem of Undying, a Beacon or a piece of Leather.
 
 ## How to use them
 

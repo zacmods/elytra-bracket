@@ -14,7 +14,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The armor piece fitted into a bracket (chestplate, leggings or helmet).
+ * The armor piece fitted into a bracket (helmet, chestplate, leggings or boots).
  *
  * <p>Stored as an immutable item + component patch, so it saves to disk, syncs to clients,
  * and compares by value.
