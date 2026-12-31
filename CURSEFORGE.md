@@ -12,8 +12,8 @@
 | Logo | `curseforge-logo-512.png` (512×512) |
 | License | MIT |
 | Distribution | Allow |
-| File | `armor-brackets-neoforge-1.0.0+26.1.jar` |
-| Display name | Armor Brackets 1.0.0 (NeoForge 26.1) |
+| File | `armor-brackets-neoforge-1.1.0+1.21.4.jar` |
+| Display name | Armor Brackets 1.1.0 (NeoForge 1.21.4) |
 | Release type | Release |
 | Game versions | 26.1, 26.1.1 and 26.1.2 |
 | Mod loader | NeoForge |
@@ -105,7 +105,9 @@ Install it on both the server and every player's client.
 
 ## Changelog
 
-Initial release.
+**1.1.0**
+- New: **Snowshoes**, a boots bracket. Fit any boots inside and walk on powder snow without freezing, which only leather boots can do in vanilla. Crafted from Iron Chains in a boots shape with a piece of Leather in the top middle.
+- Piglins now count gold armor fitted inside any bracket, so gold boots inside your Snowshoes keep them calm.
 
 ## Other Minecraft versions and loaders
 
@@ -113,15 +115,15 @@ Each loader and Minecraft version has its own branch and its own jar. Upload eac
 
 | Branch | Jar | Loader | Tick on CurseForge |
 |---|---|---|---|
-| `main` | `armor-brackets-1.0.0+26.4.jar` | Fabric | 26.4, 26.4.1 |
-| `mc-26.3` | `armor-brackets-1.0.0+26.3.jar` | Fabric | 26.3 |
-| `mc-26.2` | `armor-brackets-1.0.0+26.2.jar` | Fabric | 26.2 |
-| `mc-26.1` | `armor-brackets-1.0.0+26.1.jar` | Fabric | 26.1, 26.1.1, 26.1.2 |
-| `neoforge-26.4` | `armor-brackets-neoforge-1.0.0+26.4.jar` | NeoForge | 26.4, 26.4.1 |
-| `neoforge-26.3` | `armor-brackets-neoforge-1.0.0+26.3.jar` | NeoForge | 26.3 |
-| `neoforge-26.2` | `armor-brackets-neoforge-1.0.0+26.2.jar` | NeoForge | 26.2 |
-| `neoforge-26.1` | `armor-brackets-neoforge-1.0.0+26.1.jar` | NeoForge | 26.1, 26.1.1, 26.1.2 |
-| `forge-26.4` | `armor-brackets-forge-1.0.0+26.4.jar` | Forge | 26.4, 26.4.1 |
-| `forge-26.3` | `armor-brackets-forge-1.0.0+26.3.jar` | Forge | 26.3 |
-| `forge-26.2` | `armor-brackets-forge-1.0.0+26.2.jar` | Forge | 26.2 |
-| `forge-26.1` | `armor-brackets-forge-1.0.0+26.1.jar` | Forge | 26.1, 26.1.1, 26.1.2 |
+| `main` | `armor-brackets-1.1.0+26.4.jar` | Fabric | 26.4, 26.4.1 |
+| `mc-26.3` | `armor-brackets-1.1.0+26.3.jar` | Fabric | 26.3 |
+| `mc-26.2` | `armor-brackets-1.1.0+26.2.jar` | Fabric | 26.2 |
+| `mc-26.1` | `armor-brackets-1.1.0+26.1.jar` | Fabric | 26.1, 26.1.1, 26.1.2 |
+| `neoforge-26.4` | `armor-brackets-neoforge-1.1.0+26.4.jar` | NeoForge | 26.4, 26.4.1 |
+| `neoforge-26.3` | `armor-brackets-neoforge-1.1.0+26.3.jar` | NeoForge | 26.3 |
+| `neoforge-26.2` | `armor-brackets-neoforge-1.1.0+26.2.jar` | NeoForge | 26.2 |
+| `neoforge-26.1` | `armor-brackets-neoforge-1.1.0+26.1.jar` | NeoForge | 26.1, 26.1.1, 26.1.2 |
+| `forge-26.4` | `armor-brackets-forge-1.1.0+26.4.jar` | Forge | 26.4, 26.4.1 |
+| `forge-26.3` | `armor-brackets-forge-1.1.0+26.3.jar` | Forge | 26.3 |
+| `forge-26.2` | `armor-brackets-forge-1.1.0+26.2.jar` | Forge | 26.2 |
+| `forge-26.1` | `armor-brackets-forge-1.1.0+26.1.jar` | Forge | 26.1, 26.1.1, 26.1.2 |
