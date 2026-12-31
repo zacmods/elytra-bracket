@@ -13,7 +13,7 @@
 		},
 		"has_the_recipe": {
 			"conditions": {
-				"recipes": "armorbrackets:snowshoes"
+				"recipe": "armorbrackets:snowshoes"
 			},
 			"trigger": "minecraft:recipe_unlocked"
 		}
