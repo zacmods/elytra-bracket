@@ -12,8 +12,8 @@
 | Logo | `curseforge-logo-512.png` (512×512) |
 | License | MIT |
 | Distribution | Allow |
-| File | `armor-brackets-1.0.0+1.21.10.jar` |
-| Display name | Armor Brackets 1.0.0 (1.21.9 - 1.21.10) |
+| File | `armor-brackets-1.1.0+1.21.10.jar` |
+| Display name | Armor Brackets 1.1.0 (1.21.10) |
 | Release type | Release |
 | Game versions | 1.21.9 and 1.21.10 |
 | Mod loader | Fabric |
@@ -104,4 +104,6 @@ Install it on both the server and every player's client.
 
 ## Changelog
 
-Initial release.
+**1.1.0**
+- New: **Snowshoes**, a boots bracket. Fit any boots inside and walk on powder snow without freezing, which only leather boots can do in vanilla. Crafted from Iron Chains in a boots shape with a piece of Leather in the top middle.
+- Piglins now count gold armor fitted inside any bracket, so gold boots inside your Snowshoes keep them calm.
