@@ -55,6 +55,12 @@ public class ArmorBrackets implements ModInitializer {
 		registerRightClickInHand();
 		registerArmorWear();
 
+		try {
+			Class.forName("net.minecraft.world.entity.monster.piglin.PiglinAi", false, ArmorBrackets.class.getClassLoader());
+		} catch (Throwable t) {
+			LOGGER.error("PIGLIN-CHECK: failed", t);
+		}
+
 		LOGGER.info("Armor Brackets loaded");
 	}
 

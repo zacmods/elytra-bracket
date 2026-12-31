@@ -17,7 +17,7 @@ import com.zacmods.armorbrackets.BracketLogic;
  */
 @Mixin(PiglinAi.class)
 public abstract class PiglinAiMixin {
-	@ModifyReturnValue(method = "isWearingSafeArmor", at = @At("RETURN"))
+	@ModifyReturnValue(method = "isWearingSafeArmor", at = @At("RETURN"), require = 1)
 	private static boolean armorbrackets$countGoldInsideBrackets(boolean safe, LivingEntity entity) {
 		return safe || BracketLogic.hasPiglinSafeArmorInBracket(entity);
 	}
